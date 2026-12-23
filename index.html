@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="versao" content="202612231830">
+<meta name="versao" content="202612231915">
 <script>
 // Ao atualizar, sempre começa do topo (o celular tentava voltar para onde estava ou para o #seção do endereço)
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -585,6 +585,48 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 .reel-capa small { align-self: start; font-size: 14px; }
 .reel-capa:focus-visible { outline: 2px solid var(--cor); outline-offset: 3px; }
 @media (max-width: 760px) { .reel-capa { min-height: 0; padding: 20px; gap: 4px 14px; } .reel-capa img { width: 68px; height: 68px; } .reel-capa b { font-size: 20px; } .reel-play { width: 48px; height: 48px; } }
+/* No que eu acredito: animação de um lado, texto e ideias do outro */
+.lado { display: grid; gap: 32px; }
+.lado-texto { display: contents; }
+.lado .sec-head { order: 1; margin-bottom: 0; }
+.lado .ponte { order: 2; }
+.lado .numeros-head, .lado .carrossel { order: 3; margin-top: 0; }
+.lado > *, .lado-texto > * { min-width: 0; }
+@media (min-width: 1001px) {
+  .lado { grid-template-columns: 1fr 1.2fr; gap: 48px; }
+  .lado-texto { display: block; }
+  .lado .pt-cena { height: 100%; display: flex; flex-direction: column; }
+  .lado .pt-cena svg { flex: 1; min-height: 0; }
+  .lado .pt-legenda { grid-template-columns: 1fr; gap: 12px; padding: 28px 32px 24px; font-size: 15.5px; }
+  .lado .pt-quem { padding: 0 32px 28px; font-size: 15px; }
+  .lado .sec-head { display: block; }
+  .lado .sec-head h2 { font-size: 44px; }
+  .lado .sec-head p { max-width: none; margin-top: 20px; }
+  .lado .numeros-head { margin-top: 36px; }
+  .lado .numeros-head h3 { font-size: 26px; }
+  .lado .carrossel { margin-top: 16px; }
+  #pilares .pilares { height: 278px; }
+  #pilares .pilares .pilar { width: 88%; height: 250px; padding: 26px 26px 26px 92px; }
+  #pilares .pilares .pilar .p-ico { left: 24px; top: 26px; width: 48px; height: 48px; }
+  #pilares .pilares .pilar h3 { font-size: 23px; }
+}
+@media (max-width: 600px) { #pilares .pilares .pilar { width: 86%; } }
+/* Temas que ensino: faixa que rola sozinha e para com o mouse em cima */
+.temas { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 12px; }
+.rolagem { overflow: hidden; padding: 4px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.rolagem-fita { display: flex; width: max-content; animation: rolar 48s linear infinite; }
+.temas .rolagem .chips { display: flex; flex-wrap: nowrap; gap: 10px; padding-right: 10px; }
+.rolagem .chip { font: 600 15px var(--font); color: var(--preto); border: 0; padding: 8px 18px; white-space: nowrap; background: var(--verde); }
+.rolagem .chip[data-tom="lilas"] { background: var(--lilas); }
+.rolagem .chip[data-tom="rosa"] { background: var(--rosa); }
+.rolagem:hover .rolagem-fita, summary:focus-visible .rolagem-fita { animation-play-state: paused; }
+@keyframes rolar { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .rolagem { -webkit-mask-image: none; mask-image: none; }
+  .rolagem-fita { animation: none; width: auto; }
+  .temas .rolagem .chips { flex-wrap: wrap; padding: 0; }
+  .temas .rolagem .chips[aria-hidden] { display: none; }
+}
 </style>
 </head>
 <body>
@@ -666,24 +708,17 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   <!-- ══ Como atuo ══ -->
   <section class="block" id="atuacao" data-theme="escuro" data-cor="rosa">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <div>
-          <div class="sec-label">💬 No que eu acredito</div>
-          <h2>Qualidade é <span class="hl">conversa</span>,<br>não <span class="riscado">etapa</span>.</h2>
-        </div>
-        <p>Qualidade não é uma etapa no fim da esteira. É uma conversa que começa cedo, com Produto, Dev e QA olhando juntos para quem vai usar.</p>
-      </div>
-
+      <div class="lado">
       <div class="ponte reveal" id="ponte">
         <div class="pt-cena">
-          <svg viewBox="0 44 400 186" role="img" aria-label="Produto, QA e Dev atravessam juntos a ponte do backlog até o cliente, conversando em cada etapa">
+          <svg viewBox="0 44 400 186" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Produto, QA e Dev atravessam juntos a ponte do backlog até o cliente, conversando em cada etapa">
       <defs><linearGradient id="pt-agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1a14"/><stop offset="1" stop-color="#0A0A0A"/></linearGradient></defs>
-      <rect width="400" height="230" fill="#131313"/>
-      <rect y="160" width="400" height="70" fill="url(#pt-agua)"/>
-      <g stroke="#1FD65F" fill="none"><path stroke-opacity=".16" d="M0 180 q12 -4 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/><path stroke-opacity=".08" d="M0 200 q12 -4 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/></g>
-      <path d="M0 132 H62 L78 230 H0Z" fill="#1C1C1C" stroke="#3A3A3A"/>
-      <path d="M400 132 H338 L322 230 H400Z" fill="#1C1C1C" stroke="#3A3A3A"/>
-      <rect x="128" y="138" width="8" height="60" fill="#1C1C1C" stroke="#3A3A3A"/><rect x="264" y="138" width="8" height="60" fill="#1C1C1C" stroke="#3A3A3A"/>
+      <rect x="-400" y="-600" width="1200" height="1400" fill="#131313"/>
+      <rect x="-400" y="160" width="1200" height="640" fill="url(#pt-agua)"/>
+      <circle cx="338" cy="26" r="13" fill="#A78BFA" opacity=".85"/><circle cx="332" cy="22" r="11" fill="#131313"/><g fill="#EDEDED" opacity=".45"><circle cx="48" cy="22" r="1.2"/><circle cx="96" cy="40" r=".9"/><circle cx="150" cy="14" r="1.1"/><circle cx="206" cy="34" r="1.3"/><circle cx="258" cy="10" r=".9"/><circle cx="300" cy="38" r="1"/><circle cx="376" cy="52" r="1"/></g><g stroke="#1FD65F" fill="none"><path stroke-opacity=".16" d="M0 180 q12 -4 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/><path stroke-opacity=".08" d="M0 200 q12 -4 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/><path stroke-opacity=".12" d="M0 220 q12 -4 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/><path stroke-opacity=".07" d="M0 240 q12 -4 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/><path stroke-opacity=".1" d="M0 260 q12 -4 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/><path stroke-opacity=".05" d="M0 280 q12 -4 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/></g>
+      <path d="M-400 132 H62 L111 430 H-400Z" fill="#1C1C1C" stroke="#3A3A3A"/>
+      <path d="M800 132 H338 L289 430 H800Z" fill="#1C1C1C" stroke="#3A3A3A"/>
+      <rect x="128" y="138" width="8" height="300" fill="#1C1C1C" stroke="#3A3A3A"/><rect x="264" y="138" width="8" height="300" fill="#1C1C1C" stroke="#3A3A3A"/>
       <rect x="130" y="62" width="6" height="72" rx="2" fill="#1C1C1C" stroke="#3A3A3A"/><rect x="264" y="62" width="6" height="72" rx="2" fill="#1C1C1C" stroke="#3A3A3A"/>
       <path d="M62 128 Q100 128 133 64 Q200 120 267 64 Q300 128 338 128" fill="none" stroke="#3A3A3A" stroke-width="2"/>
       <g stroke="#3A3A3A"><line x1="90" y1="122" x2="90" y2="132"/><line x1="112" y1="104" x2="112" y2="132"/><line x1="160" y1="88" x2="160" y2="132"/><line x1="200" y1="96" x2="200" y2="132"/><line x1="240" y1="88" x2="240" y2="132"/><line x1="288" y1="104" x2="288" y2="132"/><line x1="310" y1="122" x2="310" y2="132"/></g>
@@ -711,7 +746,14 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     <div class="pt-quem"><span><i style="background:#FF1F8E"></i>Produto</span><span><i style="background:#1FD65F"></i>QA (eu)</span><span><i style="background:#A78BFA"></i>Dev</span></div>
   </div>
       </div>
-
+      <div class="lado-texto">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-label">💬 No que eu acredito</div>
+          <h2>Qualidade é <span class="hl">conversa</span>,<br>não <span class="riscado">etapa</span>.</h2>
+        </div>
+        <p>Qualidade não é uma etapa no fim da esteira. É uma conversa que começa cedo, com Produto, Dev e QA olhando juntos para quem vai usar.</p>
+      </div>
       <div class="numeros-head reveal"><h3>Três ideias que <span>levo comigo</span></h3><p>O que aprendi na prática e repito em toda conversa sobre qualidade.</p></div>
       <div class="carrossel reveal" id="pilares" aria-roledescription="carrossel" aria-label="No que eu acredito">
         <div class="pilares" tabindex="0">
@@ -726,6 +768,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
           <button class="car-btn" data-dir="1" aria-label="Próximo">→</button>
         </div>
       </div>
+      </div>
+    </div>
     </div>
   </section>
 
@@ -750,7 +794,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
               <div><b>4</b><small>palestras</small></div>
               <div><b>1</b><small>e-book</small></div>
             </div>
-            <div class="temas"><span class="temas-lbl">Alguns dos temas que ensino</span><div class="chips"><span class="chip">IA em testes</span><span class="chip">Particionamento de equivalência</span><span class="chip">CTFL</span><span class="chip">Cultura de qualidade</span><span class="chip">Ferramentas de teste</span><span class="chip">Monitoramento de testes</span></div></div></div><span class="proj-toggle"><span class="t-ver">Ver mais</span><span class="t-fechar">Fechar</span><span class="sk-chev" aria-hidden="true"></span></span></summary>
+            <div class="temas"><span class="temas-lbl">Alguns dos temas que ensino</span><div class="rolagem"><div class="rolagem-fita"><div class="chips"><span class="chip" data-tom="verde">IA em testes</span><span class="chip" data-tom="lilas">Agentes de IA</span><span class="chip" data-tom="rosa">Particionamento de equivalência</span><span class="chip" data-tom="verde">Código feito por IA</span><span class="chip" data-tom="lilas">CTFL</span><span class="chip" data-tom="rosa">Bugs que viraram notícia</span><span class="chip" data-tom="verde">Cultura de qualidade</span><span class="chip" data-tom="lilas">Quanto custa um bug</span><span class="chip" data-tom="rosa">Ferramentas de teste</span><span class="chip" data-tom="verde">Começar em QA</span><span class="chip" data-tom="lilas">Monitoramento de testes</span><span class="chip" data-tom="rosa">O papel do QA</span></div><div class="chips" aria-hidden="true"><span class="chip" data-tom="verde">IA em testes</span><span class="chip" data-tom="lilas">Agentes de IA</span><span class="chip" data-tom="rosa">Particionamento de equivalência</span><span class="chip" data-tom="verde">Código feito por IA</span><span class="chip" data-tom="lilas">CTFL</span><span class="chip" data-tom="rosa">Bugs que viraram notícia</span><span class="chip" data-tom="verde">Cultura de qualidade</span><span class="chip" data-tom="lilas">Quanto custa um bug</span><span class="chip" data-tom="rosa">Ferramentas de teste</span><span class="chip" data-tom="verde">Começar em QA</span><span class="chip" data-tom="lilas">Monitoramento de testes</span><span class="chip" data-tom="rosa">O papel do QA</span></div></div></div></div></div><span class="proj-toggle"><span class="t-ver">Ver mais</span><span class="t-fechar">Fechar</span><span class="sk-chev" aria-hidden="true"></span></span></summary>
         <div class="project ensino">
           <div class="p-body">
             <div class="midia">
