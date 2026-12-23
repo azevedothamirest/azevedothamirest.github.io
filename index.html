@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="versao" content="202612231600">
+<meta name="versao" content="202612231630">
 <script>
 // Ao atualizar, sempre começa do topo (o celular tentava voltar para onde estava ou para o #seção do endereço)
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -202,37 +202,39 @@ dialog { margin: auto; max-width: 720px; width: calc(100% - 32px); background: v
 dialog::backdrop { background: rgba(0,0,0,.7); backdrop-filter: blur(4px); }
 
 /* ── Perfil ────────────────────────────── */
-.about { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.about > div { min-width: 0; }
+.about-lado { display: flex; flex-direction: column; } /* o cartão da trajetória estica até o fim do texto ao lado */
 .about-head { margin-bottom: 28px; }
 .about p { color: var(--text-2); font-size: 17px; margin-bottom: 16px; }
 .about p strong { color: var(--text); font-weight: 600; }
+.about p:last-child { margin-bottom: 0; }
 
 /* Trajetória no desenho da trilha: caminho grosso com paradas */
-.timeline { position: relative; display: grid; gap: 32px; padding: 32px 28px 32px 76px; background: var(--card); border-radius: 28px; }
-.timeline::before { content: ''; position: absolute; left: 33px; top: 46px; bottom: 60px; width: 14px; border-radius: 99px; background: repeating-linear-gradient(transparent 0 8px, rgba(10,10,10,.45) 8px 16px) center / 2px 100% no-repeat, var(--cor); }
+.timeline { flex: 1; position: relative; display: grid; align-content: space-between; gap: 20px; padding: 24px 28px 24px 68px; background: var(--card); border-radius: 28px; }
+.timeline::before { content: ''; position: absolute; left: 29px; top: 36px; bottom: 60px; width: 12px; border-radius: 99px; background: repeating-linear-gradient(transparent 0 8px, rgba(10,10,10,.45) 8px 16px) center / 2px 100% no-repeat, var(--cor); }
 .job { position: relative; }
 /* z-index: a parada fica por cima do caminho */
-.job::before { content: ''; position: absolute; left: -50px; top: -2px; width: 28px; height: 28px; border-radius: 50%; background: #FFFFFF; border: 5px solid var(--preto); z-index: 1; }
+.job::before { content: ''; position: absolute; box-sizing: border-box; left: -46px; top: -1px; width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; border: 4px solid var(--preto); z-index: 1; }
 .job .when.agora { color: var(--cor-texto); font-weight: 600; }
 
 /* Nova empresa: texto "carregando" (skeleton com blur) até poder contar */
 .sk { display: inline-block; height: .8em; border-radius: 6px; vertical-align: middle; filter: blur(2.5px);
   background: linear-gradient(90deg, var(--line-2) 0%, color-mix(in srgb, var(--cor) 35%, transparent) 50%, var(--line-2) 100%); background-size: 200% 100%; animation: sk 1.6s ease-in-out infinite; }
 .job-head .sk { height: 1em; }
-.job.nova ul { list-style: none; padding-left: 0; display: grid; gap: 10px; margin-top: 10px; }
 .job.nova .role { margin-top: 6px; }
 @keyframes sk { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
 @media (prefers-reduced-motion: reduce) { .sk { animation: none; } }
 .job.atual::before { background: var(--cor); }
 /* O caminho termina na última parada */
-.job:last-child::after { content: ''; position: absolute; left: -44px; top: 12px; bottom: -28px; width: 16px; background: var(--card); }
+.job:last-child::after { content: ''; position: absolute; left: -40px; top: 12px; bottom: 0; width: 14px; background: var(--card); }
 /* Anel que se expande a partir da parada, para marcar o trabalho atual */
-.job.atual::after { content: ''; position: absolute; left: -50px; top: -2px; width: 28px; height: 28px; border-radius: 50%; background: var(--cor); animation: pulso 1.8s ease-out infinite; pointer-events: none; }
+.job.atual::after { content: ''; position: absolute; box-sizing: border-box; left: -46px; top: -1px; width: 26px; height: 26px; border-radius: 50%; background: var(--cor); animation: pulso 1.8s ease-out infinite; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .job.atual::after { animation: none; opacity: 0; } }
 .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-.job h3 { font: 700 20px/24px var(--titulo); letter-spacing: -.02em; }
+.job h3 { font: 700 18px/24px var(--titulo); letter-spacing: -.02em; }
 .job .when { font: 500 13px var(--mono); color: var(--text-3); }
-.job .role { color: var(--text-2); font-size: 15px; margin: 4px 0 0; }
+.job .role { color: var(--text-2); font-size: 14.5px; line-height: 1.45; margin: 2px 0 0; }
 .job ul { list-style: none; display: grid; gap: 6px; }
 .job li { font-size: 14px; color: var(--text-2); display: grid; grid-template-columns: 20px 1fr; }
 .job li::before { content: '—'; color: var(--text-3); }
@@ -432,11 +434,11 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 .link-rosa em { color: inherit; }
 
 /* Perfil: polaroids pequenas passando sozinhas */
-.mini-palco { position: relative; height: 295px; margin: 0 0 22px; overflow: hidden; }
-.mini-pola { position: absolute; top: 14px; left: 50%; width: 210px; margin: 0 0 0 -105px; background: #F7F4EE; padding: 9px 9px 0; border-radius: 3px; box-shadow: 0 14px 30px rgba(0,0,0,.45);
+.mini-palco { position: relative; height: 262px; margin: 0 0 12px; overflow: hidden; }
+.mini-pola { position: absolute; top: 10px; left: 50%; width: 190px; margin: 0 0 0 -95px; background: #F7F4EE; padding: 9px 9px 0; border-radius: 3px; box-shadow: 0 14px 30px rgba(0,0,0,.45);
   transform: translateX(calc(var(--pos, 0) * 150px)) scale(.8) rotate(var(--tilt)); opacity: .5; filter: grayscale(.4) brightness(.8); transition: transform .8s cubic-bezier(.2,.7,.2,1), opacity .6s, filter .6s; z-index: 1; }
 .mini-pola img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 25%; display: block; }
-.mini-pola figcaption { font: 700 18px 'Caveat', 'Segoe Print', cursive; color: #1C1917; padding: 8px 2px 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-pola figcaption { font: 700 16px 'Caveat', 'Segoe Print', cursive; color: #1C1917; padding: 8px 2px 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mini-pola.centro { transform: translateX(0) scale(1) rotate(calc(var(--tilt) * .5)); opacity: 1; filter: none; z-index: 3; }
 .mini-pola.vizinho { z-index: 2; }
 .mini-pola.longe { opacity: 0; }
@@ -613,7 +615,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
           <p>Gosto de qualidade que começa cedo, na conversa sobre o que vai ser construído, e não só quando a tarefa chega em teste. No dia a dia isso vira testes manuais e automatizados lado a lado, cenários em BDD e muita conversa com quem constrói e com quem usa.</p>
           <p>Também gosto de dividir o que aprendo: foi assim que nasceram o @qa.thami, um e-book e as palestras. E a IA entrou na rotina como parceira para estudar, testar e criar ferramentas, sempre com olhar crítico.</p>
         </div>
-        <div class="reveal">
+        <div class="reveal about-lado">
           <div class="mini-palco" id="mini-palco" aria-label="Fotos de palestras e eventos">
             <figure class="mini-pola" style="--tilt:-3deg"><img src="assets/palestras/devfest-maceio.jpg" alt="Thamires falando ao microfone no palco do GDG DevFest Maceió" width="900" height="650"><figcaption>GDG DevFest Maceió · 2023</figcaption></figure>
             <figure class="mini-pola" style="--tilt:2deg"><img src="assets/palestras/tdc-connections.jpg" alt="Thamires apresentando slides sobre qualidade no TDC Connections" width="900" height="626"><figcaption>TDC Connections · 2023</figcaption></figure>
@@ -623,11 +625,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
           <div class="job atual nova" aria-label="Nova empresa, em breve">
             <div class="job-head"><h3><span class="sk" style="width:9em"></span></h3><span class="when agora">2027 – agora</span></div>
             <div class="role" aria-hidden="true"><span class="sk" style="width:62%"></span></div>
-            <ul aria-hidden="true">
-              <li><span class="sk" style="width:88%"></span></li>
-              <li><span class="sk" style="width:74%"></span></li>
-              <li><span class="sk" style="width:81%"></span></li>
-            </ul>
+            <div class="role" aria-hidden="true"><span class="sk" style="width:84%"></span></div>
           </div>
           <div class="job">
             <div class="job-head"><h3>QA Júnior · Pleno · Sênior</h3><span class="when">2021 – 2026</span></div>
