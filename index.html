@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="versao" content="202612232310">
+<meta name="versao" content="202612232320">
 <script>
 // Ao atualizar, sempre começa do topo (o celular tentava voltar para onde estava ou para o #seção do endereço)
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -1246,9 +1246,9 @@ document.querySelectorAll('dialog').forEach(d => {
   [0, 2, 1].forEach(n => time.appendChild(pessoas[n].g)); // a QA por cima, para o cartão aparecer
   // cartão da tarefa, carregado pela QA
   const cartao = document.createElementNS(NS, 'g');
-  cartao.innerHTML = '<rect x="6" y="-25" width="19" height="14" rx="3" fill="#FF1F8E" stroke="#fff" stroke-width="1.4"/><text x="15.5" y="-15.2" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="700" fill="#0A0A0A">?</text>';
+  cartao.innerHTML = '<rect x="4.5" y="-30" width="23" height="16.5" rx="2.4" fill="#2B2F38" stroke="#fff" stroke-width="1"/><rect class="tela" x="6.5" y="-28" width="19" height="12.5" rx="1.2" fill="#FF1F8E"/><text x="16" y="-18.8" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="700" fill="#0A0A0A">?</text><path d="M4 -13.5 H28 L30.5 -9.8 Q30.6 -9 29.6 -9 H2.4 Q1.4 -9 1.5 -9.8Z" fill="#D5DADF" stroke="#fff" stroke-width=".8" stroke-linejoin="round"/><path d="M6 -12 H26" stroke="#8A939C" stroke-width="1.2" stroke-dasharray="1.6 .8"/><circle cx="5.5" cy="-10.5" r="2.4" fill="#F2C09A"/>';
   pessoas[1].g.appendChild(cartao);
-  const cRect = cartao.querySelector('rect'), cText = cartao.querySelector('text');
+  const cRect = cartao.querySelector('.tela'), cText = cartao.querySelector('text');
   const clientes = CLIENTES.map((v, n) => ({ ...criar(v), x: 382 + n * 27, fase: n * 1.7 })), cli = clientes[1];
   [0, 2, 1].forEach(n => document.getElementById('pt-cliente').appendChild(clientes[n].g));
   const palco = document.getElementById('pt-svg'), longe = document.getElementById('pt-longe'), barco = document.getElementById('pt-barco');
