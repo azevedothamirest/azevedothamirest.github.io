@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="versao" content="202612232000">
+<meta name="versao" content="202612232045">
 <script>
 // Ao atualizar, sempre começa do topo (o celular tentava voltar para onde estava ou para o #seção do endereço)
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -319,10 +319,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 .car-btn:hover { transform: translateY(-2px); }
 .car-btn:focus-visible { outline: 2px solid var(--cor-texto); outline-offset: 2px; }
 .car-btn:disabled { opacity: .35; cursor: default; }
-.car-dots { display: flex; gap: 6px; flex: 1; justify-content: center; }
-.car-dots button { width: 7px; height: 7px; border-radius: 99px; border: 0; padding: 0; background: var(--line-2); cursor: pointer; transition: width .2s, background .2s; }
-.car-dots button.on { width: 22px; background: var(--cor-texto); }
-.car-num { font: 500 12px var(--mono); color: var(--text-3); min-width: 40px; text-align: right; }
 .pilar { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
 .pilar .n { font-family: var(--mono); color: var(--cor-texto); font-size: 12px; }
 .pilar h3 { font-size: 17px; margin: 6px 0 8px; }
@@ -480,17 +476,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 @media (max-width: 760px) { .midia { grid-template-columns: 1fr; } .midia .reel iframe { height: 600px; } .midia .pola-palco { height: 350px; } .nums-qa { gap: 14px 26px; } .nums-qa b { font-size: 34px; } .nums-qa small { font-size: 11.5px; letter-spacing: 0; } }
 
 /* Como trabalho: carrossel em destaque (o do meio maior), detalhes em lilás */
-#pilares .pilares { display: block; position: relative; height: 250px; overflow: hidden; scroll-snap-type: none; touch-action: pan-y; border-radius: 0; }
-#pilares .pilares .pilar { position: absolute; top: 14px; left: 50%; width: min(520px, 60%); min-height: 0; height: 210px; margin: 0; transform: translateX(calc(-50% + var(--pos, 0) * 62%)) scale(.78); opacity: .35; filter: saturate(.4); cursor: pointer;
-  transition: transform .55s cubic-bezier(.2,.7,.2,1), opacity .45s, filter .45s, border-color .45s, box-shadow .45s; z-index: 1; overflow: hidden; }
-#pilares .pilares .pilar.centro { transform: translateX(-50%) scale(1); opacity: 1; filter: none; z-index: 3; cursor: default; border-color: color-mix(in srgb, var(--cor) 45%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--cor) 50%, transparent), var(--sombra); background: linear-gradient(135deg, color-mix(in srgb, var(--cor) 10%, transparent), color-mix(in srgb, var(--cor) 2%, transparent) 60%), var(--card); }
-#pilares .pilares .pilar.vizinho { z-index: 2; }
-#pilares .pilares .pilar.longe { opacity: 0; pointer-events: none; }
-#pilares .pilar .n { color: var(--cor-texto); }
-#pilares .car-dots button.on { background: var(--cor); }
-#pilares .car-btn:focus-visible, #pilares .pilares:focus-visible { outline-color: var(--cor); }
-@media (max-width: 600px) { #pilares .pilares { height: 330px; } #pilares .pilares .pilar h3 { font-size: 19px; } #pilares .pilares .pilar p { font-size: 14.5px; } #pilares .pilares .pilar { height: 296px; width: 84%; transform: translateX(calc(-50% + var(--pos, 0) * 80%)) scale(.84); } #pilares .pilares .pilar.centro { transform: translateX(-50%) scale(1); } }
-@media (prefers-reduced-motion: reduce) { #pilares .pilares .pilar { transition: none; } }
 
 /* Terminal no final, junto do contato */
 .contato-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 24px; align-items: stretch; }
@@ -541,19 +526,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 @media (prefers-reduced-motion: reduce) { .hero-pola { transition: none; } }
 
 /* Como trabalho: mais destaque */
-#pilares .pilares { height: 290px; }
-#pilares .pilares .pilar { height: 250px; padding: 30px 30px 30px 108px; width: min(600px, 64%); }
-#pilares .pilares .pilar .p-ico { position: absolute; left: 32px; top: 32px; width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: color-mix(in srgb, var(--cor) 14%, transparent); border: 1px solid color-mix(in srgb, var(--cor) 35%, transparent); }
-#pilares .pilares .pilar .p-ico svg { width: 26px; height: 26px; fill: none; stroke: var(--cor-texto); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-#pilares .pilares .pilar h3 { font: 700 26px/1.2 var(--titulo); letter-spacing: -.02em; margin: 6px 0 10px; }
-#pilares .pilares .pilar .n { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
-#pilares .pilares .pilar.centro { box-shadow: 0 0 0 1px color-mix(in srgb, var(--cor) 50%, transparent), var(--sombra); background: radial-gradient(400px 200px at 0% 0%, color-mix(in srgb, var(--cor) 22%, transparent), transparent 70%), linear-gradient(135deg, color-mix(in srgb, var(--cor) 10%, transparent), color-mix(in srgb, var(--cor) 2%, transparent) 60%), var(--card); }
-@media (max-width: 600px) { #pilares .pilares { height: 360px; } #pilares .pilares .pilar { height: 320px; padding: 92px 22px 22px; } #pilares .pilares .pilar .p-ico { left: 22px; top: 22px; width: 48px; height: 48px; } #pilares .pilares .pilar h3 { font-size: 21px; } }
 .hero-pola figcaption { font-family: 'Mrs Saint Delafield', cursive; font-size: 46px; color: #1C1917; text-align: center; white-space: nowrap; height: 62px; display: grid; place-items: center; line-height: 1; }
 @media (max-width: 900px) { .hero-pola figcaption { font-size: 38px; height: 54px; } }
 
 /* Correções mobile: cartões de "Como trabalho" com altura do maior texto; topo do @qa.thami alinhado */
-#pilares .pilares .pilar { height: auto !important; }
 .proj-destaque .p-top { align-items: center; }
 .proj-destaque .p-kind { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
 .proj-destaque .p-kind { margin-bottom: 6px; }
@@ -603,12 +579,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   .lado .numeros-head { margin-top: 36px; }
   .lado .numeros-head h3 { font-size: 26px; }
   .lado .carrossel { margin-top: 16px; }
-  #pilares .pilares { height: 278px; }
-  #pilares .pilares .pilar { width: 88%; height: 250px; padding: 26px 26px 26px 92px; }
-  #pilares .pilares .pilar .p-ico { left: 24px; top: 26px; width: 48px; height: 48px; }
-  #pilares .pilares .pilar h3 { font-size: 23px; }
 }
-@media (max-width: 600px) { #pilares .pilares .pilar { width: 86%; } }
 /* Temas que ensino: faixa que rola sozinha e para com o mouse em cima */
 .temas { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 12px; }
 .rolagem { overflow: hidden; padding: 4px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
@@ -640,6 +611,33 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 .app-instagram, .contato-grid .c-link:not(.c-cv) .app-instagram { background: radial-gradient(circle at 30% 107%, #FDF497 0%, #FDF497 5%, #FD5949 45%, #D6249F 60%, #285AEB 90%); }
 .app-github, .contato-grid .c-link:not(.c-cv) .app-github { background: #0A0A0A; }
 #popup-titulo:focus { outline: none; }
+/* Historinha da ponte: a câmera acompanha os bonequinhos */
+.pt-cena svg { aspect-ratio: 4 / 3; }
+@media (min-width: 601px) and (max-width: 1000px) { .pt-cena svg { aspect-ratio: 2 / 1; } }
+@media (min-width: 1001px) { .pt-cena svg { aspect-ratio: auto; } }
+.olhos { transform-box: fill-box; transform-origin: center; animation: piscar 4.2s infinite; }
+#pt-time g:nth-child(2) .olhos { animation-delay: -1.3s; } #pt-time g:nth-child(3) .olhos { animation-delay: -2.6s; }
+@keyframes piscar { 0%, 95%, 100% { transform: none; } 97% { transform: scaleY(.1); } }
+@media (prefers-reduced-motion: reduce) { .olhos { animation: none; } }
+/* Três ideias: cartões pequenos dos lados, que crescem ao chegar no meio */
+#pilares .pilares { --mini: 72px; --vao: 14px; --meio: calc(100cqw - 2 * (var(--mini) + var(--vao))); --resp: 24px; container-type: inline-size; display: block; position: relative; height: var(--alt, 320px); overflow: visible; touch-action: pan-y; }
+#pilares .pilar { position: absolute; top: 50%; left: calc(50% + var(--pos, 0) * (50cqw - var(--mini) / 2)); transform: translate(-50%, -50%); width: var(--mini); height: 96px; min-height: 0; padding: 0; overflow: hidden; border-radius: 22px; cursor: pointer; background: var(--card); transition: left .5s cubic-bezier(.3,.8,.3,1), width .5s cubic-bezier(.3,.8,.3,1), height .5s cubic-bezier(.3,.8,.3,1), border-color .3s, background .3s; }
+#pilares .pilar:not(.centro):hover { border-color: var(--cor); }
+#pilares .pilar.centro { z-index: 2; width: var(--meio); height: var(--alt, 320px); cursor: default; border-radius: 28px; border-color: color-mix(in srgb, var(--cor) 60%, transparent); background: radial-gradient(400px 220px at 0 0, color-mix(in srgb, var(--cor) 22%, transparent), transparent 70%), var(--card); }
+#pilares .p-ico { position: absolute; left: calc(var(--mini) / 2 - 1px); top: 47px; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; background: color-mix(in srgb, var(--cor) 14%, transparent); border: 1px solid color-mix(in srgb, var(--cor) 35%, transparent); transition: left .5s cubic-bezier(.3,.8,.3,1), top .5s cubic-bezier(.3,.8,.3,1); }
+#pilares .centro .p-ico { left: calc(var(--resp) + 24px); top: calc(var(--resp) + 24px); background: var(--cor); }
+#pilares .p-ico svg { width: 24px; height: 24px; fill: none; stroke: var(--cor-texto); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#pilares .centro .p-ico svg { stroke: var(--preto); }
+#pilares .p-txt { position: absolute; left: 0; top: 0; width: calc(var(--meio) - 2px); padding: calc(var(--resp) + 64px) var(--resp) var(--resp); opacity: 0; transition: opacity .12s; }
+#pilares .centro .p-txt { opacity: 1; transition: opacity .3s .25s; }
+#pilares .n { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+#pilares .pilar h3 { font: 700 23px/1.2 var(--titulo); letter-spacing: -.02em; margin: 6px 0 10px; }
+#pilares .pilar p { font-size: 16px; }
+#pilares .car-nav { justify-content: center; margin-top: 20px; }
+#pilares .car-btn:focus-visible, #pilares .pilares:focus-visible { outline-color: var(--cor); }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 600px) { #pilares .pilares { --mini: 48px; --vao: 8px; --resp: 18px; } #pilares .pilar { border-radius: 16px; height: 76px; } #pilares .p-ico { top: 37px; width: 36px; height: 36px; border-radius: 11px; } #pilares .p-ico svg { width: 20px; height: 20px; } #pilares .centro .p-ico { width: 48px; height: 48px; } #pilares .pilar h3 { font-size: 21px; } }
+@media (prefers-reduced-motion: reduce) { #pilares .pilar, #pilares .p-ico, #pilares .p-txt { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -724,29 +722,31 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       <div class="lado">
       <div class="ponte reveal" id="ponte">
         <div class="pt-cena">
-          <svg viewBox="0 44 400 186" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Produto, QA e Dev atravessam juntos a ponte do backlog até o cliente, conversando em cada etapa">
-      <defs><linearGradient id="pt-agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1a14"/><stop offset="1" stop-color="#0A0A0A"/></linearGradient></defs>
-      <rect x="-400" y="-600" width="1200" height="1400" fill="#131313"/>
-      <rect x="-400" y="160" width="1200" height="640" fill="url(#pt-agua)"/>
-      <circle cx="338" cy="26" r="13" fill="#A78BFA" opacity=".85"/><circle cx="332" cy="22" r="11" fill="#131313"/><g fill="#EDEDED" opacity=".45"><circle cx="48" cy="22" r="1.2"/><circle cx="96" cy="40" r=".9"/><circle cx="150" cy="14" r="1.1"/><circle cx="206" cy="34" r="1.3"/><circle cx="258" cy="10" r=".9"/><circle cx="300" cy="38" r="1"/><circle cx="376" cy="52" r="1"/></g><g stroke="#1FD65F" fill="none"><path stroke-opacity=".16" d="M0 180 q12 -4 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/><path stroke-opacity=".08" d="M0 200 q12 -4 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/><path stroke-opacity=".12" d="M0 220 q12 -4 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/><path stroke-opacity=".07" d="M0 240 q12 -4 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/><path stroke-opacity=".1" d="M0 260 q12 -4 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/><path stroke-opacity=".05" d="M0 280 q12 -4 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/></g>
-      <path d="M-400 132 H62 L111 430 H-400Z" fill="#1C1C1C" stroke="#3A3A3A"/>
-      <path d="M800 132 H338 L289 430 H800Z" fill="#1C1C1C" stroke="#3A3A3A"/>
-      <rect x="128" y="138" width="8" height="300" fill="#1C1C1C" stroke="#3A3A3A"/><rect x="264" y="138" width="8" height="300" fill="#1C1C1C" stroke="#3A3A3A"/>
-      <rect x="130" y="62" width="6" height="72" rx="2" fill="#1C1C1C" stroke="#3A3A3A"/><rect x="264" y="62" width="6" height="72" rx="2" fill="#1C1C1C" stroke="#3A3A3A"/>
-      <path d="M62 128 Q100 128 133 64 Q200 120 267 64 Q300 128 338 128" fill="none" stroke="#3A3A3A" stroke-width="2"/>
-      <g stroke="#3A3A3A"><line x1="90" y1="122" x2="90" y2="132"/><line x1="112" y1="104" x2="112" y2="132"/><line x1="160" y1="88" x2="160" y2="132"/><line x1="200" y1="96" x2="200" y2="132"/><line x1="240" y1="88" x2="240" y2="132"/><line x1="288" y1="104" x2="288" y2="132"/><line x1="310" y1="122" x2="310" y2="132"/></g>
-      <rect x="58" y="132" width="284" height="6" rx="2" fill="#262626" stroke="#3A3A3A"/>
-      <g font-family="Space Grotesk, sans-serif" text-anchor="middle">
-        <text x="32" y="158" font-size="12" font-weight="700" fill="#F2F2F2">Backlog</text>
-        <text x="368" y="158" font-size="12" font-weight="700" fill="#EDEDED">Cliente</text>
+          <svg viewBox="-67 12 254 194" id="pt-svg" role="img" aria-label="Produto, QA e Dev atravessam juntos a ponte do backlog até o cliente, conversando em cada etapa">
+      <defs>
+        <linearGradient id="pt-ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15121F"/><stop offset="1" stop-color="#2B2143"/></linearGradient>
+        <linearGradient id="pt-agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#174A33"/><stop offset="1" stop-color="#0C2218"/></linearGradient>
+      </defs>
+      <rect x="-600" y="-300" width="1700" height="312" fill="#15121F"/><rect x="-600" y="10" width="1700" height="160" fill="url(#pt-ceu)"/>
+      <g id="pt-longe">
+        <g fill="#F2F2F2" opacity=".6"><circle cx="-40" cy="30" r="1"/><circle cx="6" cy="50" r=".8"/><circle cx="40" cy="24" r="1.2"/><circle cx="92" cy="38" r=".8"/><circle cx="150" cy="26" r="1"/><circle cx="196" cy="44" r="1.2"/><circle cx="238" cy="24" r=".8"/><circle cx="286" cy="36" r="1"/><circle cx="330" cy="22" r="1.1"/><circle cx="372" cy="46" r=".8"/><circle cx="420" cy="28" r="1"/></g>
+        <path d="M84 24 a12 12 0 1 0 12 15 a10 10 0 0 1 -12 -15Z" fill="#C4B5FD" transform="translate(110 -8) scale(.95)"/>
+        <path d="M-600 132 V118 Q-60 84 0 112 T120 104 T240 110 T360 100 T480 112 T1100 100 V140 H-600Z" fill="#3A2E5C" opacity=".6"/>
       </g>
-      <g font-family="IBM Plex Mono, monospace" font-size="7.5" fill="#9B9B9B" text-anchor="middle">
-        <text x="133" y="56">refinamento</text><text x="267" y="56">desenvolvimento</text>
-      </g>
-      <g id="pt-cliente" transform="translate(368 132)" opacity=".5">
-        <circle cy="-27" r="5" fill="#EDEDED"/><path d="M-5 -20 H5 L4 -8 H-4Z" fill="#EDEDED"/><line x1="-2" y1="-8" x2="-3" y2="0" stroke="#EDEDED" stroke-width="2" stroke-linecap="round"/><line x1="2" y1="-8" x2="3" y2="0" stroke="#EDEDED" stroke-width="2" stroke-linecap="round"/>
-        <text id="pt-cli-t" x="24" y="-64" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#1FD65F"></text>
-      </g>
+      <rect x="-600" y="156" width="1700" height="600" fill="url(#pt-agua)"/>
+      <g fill="none" stroke-width="1.4" stroke-linecap="round"><path stroke="#1FD65F" stroke-opacity="0.6" d="M-10 164 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/><path stroke="#1FD65F" stroke-opacity="0.35" d="M-10 176 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/><path stroke="#A78BFA" stroke-opacity="0.28" d="M-10 188 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/><path stroke="#1FD65F" stroke-opacity="0.25" d="M-10 200 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/><path stroke="#1FD65F" stroke-opacity="0.2" d="M-10 214 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/></g>
+      <g id="pt-barco"><path d="M-11 0 H11 L7 7 H-7Z" fill="#FF1F8E"/><path d="M0 -13 V0 H-8Z" fill="#F2F2F2"/><path d="M1.5 -10 V0 H7Z" fill="#D9D9D9"/></g>
+      <g fill="#241C38" stroke="#6E5FA3" stroke-width="1.2"><path d="M127 136 h12 v300 h-12Z"/><path d="M261 136 h12 v300 h-12Z"/><rect x="128" y="62" width="10" height="74" rx="3"/><rect x="262" y="62" width="10" height="74" rx="3"/></g>
+      <path d="M-600 132 H60 Q68 170 86 440 H-600Z" fill="#2A2340"/><path d="M1100 132 H340 Q332 170 314 440 H1100Z" fill="#2A2340"/>
+      <path d="M-600 132 H62 q-2 7 -8 5 t-12 1 t-12 -1 t-12 1 t-12 -1 t-12 1 t-12 -1 t-12 1 t-12 -1 t-12 1 t-12 -1 H-600Z" fill="#1FA653"/><path d="M1100 132 H338 q2 7 8 5 t12 1 t12 -1 t12 1 t12 -1 t12 1 t12 -1 t12 1 t12 -1 t12 1 t12 -1 H1100Z" fill="#1FA653"/>
+      <path d="M58 130 Q100 126 133 66 Q200 124 267 66 Q300 126 342 130" fill="none" stroke="#A78BFA" stroke-width="2.2"/>
+      <g stroke="#6E5FA3" stroke-width="1.2"><path d="M84 123 V132"/><path d="M102 109 V132"/><path d="M118 89 V132"/><path d="M152 82 V132"/><path d="M170 91 V132"/><path d="M200 95 V132"/><path d="M230 91 V132"/><path d="M248 82 V132"/><path d="M282 89 V132"/><path d="M298 109 V132"/><path d="M316 123 V132"/></g>
+      <rect x="54" y="132" width="292" height="7" rx="3" fill="#4B3F73"/><path d="M57 133 H343" stroke="#A78BFA" stroke-width="1.5" stroke-linecap="round"/>
+      <g font-family="IBM Plex Mono, monospace" font-size="7.5" font-weight="600" text-anchor="middle" fill="#0A0A0A"><rect x="101" y="46" width="64" height="14" rx="7" fill="#A78BFA"/><text x="133" y="55.5">refinamento</text><rect x="226" y="46" width="82" height="14" rx="7" fill="#A78BFA"/><text x="267" y="55.5">desenvolvimento</text></g>
+      <g><path d="M-49 92 V132 M-9 92 V132" stroke="#8A7650" stroke-width="3" stroke-linecap="round"/><rect x="-58" y="72" width="58" height="43" rx="5" fill="#F2F2F2"/><text x="-29" y="83.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700" fill="#0A0A0A">Backlog</text><rect x="-54" y="88" width="11" height="9" rx="1.5" fill="#FF1F8E"/><rect x="-41" y="88" width="11" height="9" rx="1.5" fill="#A78BFA"/><rect x="-28" y="88" width="11" height="9" rx="1.5" fill="#1FD65F"/><rect x="-15" y="88" width="11" height="9" rx="1.5" fill="#FFD66B"/><rect x="-54" y="101" width="11" height="9" rx="1.5" fill="#1FD65F"/><rect x="-41" y="101" width="11" height="9" rx="1.5" fill="#FF1F8E"/><rect x="-28" y="101" width="11" height="9" rx="1.5" fill="#A78BFA"/></g>
+      <g><path d="M464 132 V112" stroke="#8A7650" stroke-width="4" stroke-linecap="round"/><circle cx="464" cy="100" r="15" fill="#1FA653"/><circle cx="456" cy="107" r="9" fill="#1FD65F"/>
+        <path d="M410 98 H448 V132 H410Z" fill="#F2F2F2"/><path d="M404 99 L429 76 L454 99Z" fill="#FF1F8E" stroke="#FF1F8E" stroke-width="3" stroke-linejoin="round"/><rect x="432" y="112" width="11" height="20" rx="2" fill="#4B3F73"/><rect x="415" y="112" width="12" height="11" rx="2" fill="#FFD66B"/><text x="429" y="107.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="8" font-weight="700" fill="#0A0A0A">Cliente</text></g>
+      <g id="pt-cliente"></g>
       <g id="pt-time"></g>
     </svg>
           <div class="pt-legenda">
@@ -770,14 +770,13 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       <div class="numeros-head reveal"><h3>Três ideias que <span>levo comigo</span></h3><p>O que aprendi na prática e repito em toda conversa sobre qualidade.</p></div>
       <div class="carrossel reveal" id="pilares" aria-roledescription="carrossel" aria-label="No que eu acredito">
         <div class="pilares" tabindex="0">
-          <div class="pilar"><span class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span class="n">01 · conversa</span><h3>Qualidade começa na conversa</h3><p>A melhor hora de achar um problema é antes de ele virar código: quando alguém pergunta "e se…?" ainda no refinamento.</p></div>
-          <div class="pilar"><span class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span class="n">02 · curiosidade</span><h3>Automatizar para poder explorar</h3><p>Automação cuida do repetitivo para sobrar tempo para o que nenhum roteiro prevê: explorar, desconfiar e olhar com os olhos de quem usa.</p></div>
-          <div class="pilar"><span class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-9"/></svg></span><span class="n">03 · aprendizado</span><h3>Número serve para aprender</h3><p>Métrica boa é a que ajuda o time a entender a causa e melhorar junto, nunca a que procura culpado.</p></div>
+          <div class="pilar"><span class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div class="p-txt"><span class="n">01 · conversa</span><h3>Qualidade começa na conversa</h3><p>A melhor hora de achar um problema é antes de ele virar código: quando alguém pergunta "e se…?" ainda no refinamento.</p></div></div>
+          <div class="pilar"><span class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><div class="p-txt"><span class="n">02 · curiosidade</span><h3>Automatizar para poder explorar</h3><p>Automação cuida do repetitivo para sobrar tempo para o que nenhum roteiro prevê: explorar, desconfiar e olhar com os olhos de quem usa.</p></div></div>
+          <div class="pilar"><span class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-9"/></svg></span><div class="p-txt"><span class="n">03 · aprendizado</span><h3>Número serve para aprender</h3><p>Métrica boa é a que ajuda o time a entender a causa e melhorar junto, nunca a que procura culpado.</p></div></div>
         </div>
         <div class="car-nav">
           <button class="car-btn" data-dir="-1" aria-label="Anterior">←</button>
-          <div class="car-dots" aria-hidden="true"></div>
-          <span class="car-num" aria-live="polite">1 / 3</span>
+          <span class="car-num so-leitor" aria-live="polite">1 / 3</span>
           <button class="car-btn" data-dir="1" aria-label="Próximo">→</button>
         </div>
       </div>
@@ -897,7 +896,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
           <a class="btn btn-solid" href="https://github.com/azevedothamirest/Bot-vagas-telegram" target="_blank" rel="noopener">Ver no GitHub ↗</a>
         </article>
         <article class="ferramenta reveal" data-theme="claro" data-cor="verde">
-          <div class="f-topo"><span class="f-ico" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500A6.500 6.500 0 0 1 21.500 20"/></svg></span><span class="p-selo">Comunidade</span></div>
+          <div class="f-topo"><span class="f-ico" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5a3.5 3.5 0 0 1 0 6.500M18 14.500A6.5 6.5 0 0 1 21.5 20"/></svg></span><span class="p-selo">Comunidade</span></div>
           <h3>Banco de talentos de QA</h3>
           <p>Vitrine gratuita de profissionais de QA em busca de vaga. O cadastro leva 3 minutos e o perfil é anônimo por padrão.</p>
           <div class="chips"><span class="chip tec"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1h22v22H1z"/><path fill="#F7DF1E" d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></svg>JavaScript</span><span class="chip tec"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#7248B9" d="M14.727 6h6l-6-6v6zm0 .727H14V0H4.91c-.905 0-1.637.732-1.637 1.636v20.728c0 .904.732 1.636 1.636 1.636h14.182c.904 0 1.636-.732 1.636-1.636V6.727h-6zM7.91 17.318a.819.819 0 1 1 .001-1.638.819.819 0 0 1 0 1.638zm0-3.273a.819.819 0 1 1 .001-1.637.819.819 0 0 1 0 1.637zm0-3.272a.819.819 0 1 1 .001-1.638.819.819 0 0 1 0 1.638zm9 6.409h-6.818v-1.364h6.818v1.364zm0-3.273h-6.818v-1.364h6.818v1.364zm0-3.273h-6.818V9.273h6.818v1.363z"/></svg>Google Forms</span><span class="chip tec"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0A0A0A" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub Pages</span></div>
@@ -1117,27 +1116,46 @@ document.querySelectorAll('dialog').forEach(d => {
 // Ponte: Produto, QA e Dev atravessam juntos do backlog ao cliente
 (function () {
   const NS = 'http://www.w3.org/2000/svg', time = document.getElementById('pt-time');
-  const pessoas = [['Produto','#FF1F8E',-22],['QA','#1FD65F',0],['Dev','#A78BFA',22]].map(([nome, cor, dx]) => {
-    const g = document.createElementNS(NS, 'g');
-    g.innerHTML = `<circle cy="-27" r="5" fill="#F2F2F2"/><path d="M-5 -20 H5 L4 -8 H-4Z" fill="${cor}"/>
-      <line class="p1" x1="-2" y1="-8" x2="-3" y2="0" stroke="#F2F2F2" stroke-width="2" stroke-linecap="round"/>
-      <line class="p2" x1="2" y1="-8" x2="3" y2="0" stroke="#F2F2F2" stroke-width="2" stroke-linecap="round"/>
-      <g class="bal" opacity="0"><rect y="-52" height="15" rx="7.5" fill="#151515" stroke="${cor}"/><text y="-41.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="600" fill="#F2F2F2"></text></g>`;
-    time.appendChild(g);
-    return { g, dx, p1: g.querySelector('.p1'), p2: g.querySelector('.p2'), bal: g.querySelector('.bal'), fase: dx / 10 };
-  });
+  // Bonequinhos: cabeça grande, rostinho, cabelo e roupa de cada pessoa
+  const balao = cor => `<g class="bal" opacity="0"><path d="M-4 -56 h8 l-4 5Z" fill="${cor}"/><rect y="-72" height="17" rx="8.5" fill="#fff" stroke="${cor}" stroke-width="1.8"/><text y="-60.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="600" fill="#0A0A0A"></text></g>`;
+  const perna = (c, x, calca) => `<g class="${c}"><path d="M${x} -14 V-4" stroke="${calca}" stroke-width="6" stroke-linecap="round"/><path d="M${x - 2.5} -1.8 h6" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></g>`;
+  const braco = (c, x, cor, pele) => `<g class="${c}"><path d="M${x} -25 V-17" stroke="${cor}" stroke-width="4.6" stroke-linecap="round"/><circle cx="${x}" cy="-14" r="2.4" fill="${pele}"/></g>`;
+  const boneco = ({ cor, sombra, pele, calca, tras = '', frente = '', roupa = '' }) => `<ellipse class="chao" cy="0" rx="11" ry="2" fill="#000" opacity=".3"/>${tras}
+    ${braco('b1', -7, sombra, pele)}${perna('p1', -3.5, calca)}${perna('p2', 3.5, calca)}
+    <rect x="-9" y="-29" width="18" height="18" rx="7" fill="${cor}"/>${roupa}
+    <circle cx="0" cy="-38" r="11" fill="${pele}"/>
+    <g class="olhos" fill="#1A1020"><ellipse cx="-1.5" cy="-37" rx="1.4" ry="1.9"/><ellipse cx="6" cy="-37" rx="1.4" ry="1.9"/></g>
+    <circle cx="-4" cy="-33.4" r="1.8" fill="#FF6B8B" opacity=".5"/><circle cx="8" cy="-33.4" r="1.8" fill="#FF6B8B" opacity=".5"/>
+    <path class="boca" d="M0 -33.6 q2.3 2.6 4.6 0" fill="none" stroke="#1A1020" stroke-width="1.2" stroke-linecap="round"/>${frente}${braco('b2', 7, cor, pele)}${balao(cor)}`;
+  const VISUAL = [
+    { cor: '#FF1F8E', sombra: '#C9146D', pele: '#B9784F', calca: '#3E4A78', // Produto: cachos e óculos
+      frente: '<g fill="#2A1712"><circle cx="-9" cy="-42" r="4.6"/><circle cx="-6" cy="-48" r="5"/><circle cx="1" cy="-50" r="5.2"/><circle cx="7.5" cy="-47" r="4.6"/><circle cx="-10.5" cy="-36" r="3.4"/></g><g fill="none" stroke="#fff" stroke-width="1"><circle cx="-1.5" cy="-37" r="3.1"/><circle cx="6" cy="-37" r="3.1"/></g>' },
+    { cor: '#1FD65F', sombra: '#149C44', pele: '#F2C09A', calca: '#4F6FB0', // QA: rabo de cavalo longo e crachá
+      tras: '<path d="M-7 -47 Q-19 -46 -16 -32 Q-14 -23 -18 -17 Q-8 -19 -8 -31Z" fill="#33201A"/>',
+      roupa: '<path d="M-3 -28 L1 -19 L5 -28" fill="none" stroke="#FF1F8E" stroke-width="1.3"/><rect x="-1.5" y="-20" width="5" height="6" rx="1" fill="#fff"/>',
+      frente: '<path d="M-11 -36 Q-13 -50 0 -50 Q12 -50 11 -39 Q6 -40 3 -45 Q-1 -39 -8 -39 Q-9 -37 -11 -36Z" fill="#33201A"/><circle cx="-9" cy="-46" r="2.4" fill="#FF1F8E"/>' },
+    { cor: '#A78BFA', sombra: '#7C5FD6', pele: '#8A5636', calca: '#33334A', // Dev: moletom e fone
+      roupa: '<path d="M-3 -28 V-22 M3 -28 V-22" stroke="#fff" stroke-width="1" stroke-linecap="round"/><path d="M-5 -14 h10" stroke="#7C5FD6" stroke-width="3" stroke-linecap="round"/>',
+      frente: '<path d="M-11 -38 Q-12 -50 1 -50 Q12 -49 11 -41 Q4 -45 -7 -43 Q-9 -41 -11 -38Z" fill="#17100E"/><path d="M-9 -44 Q-6 -52.5 1 -52.5 Q8 -52.5 10 -45" fill="none" stroke="#F2F2F2" stroke-width="2"/><rect x="-12.5" y="-42" width="6" height="9" rx="3" fill="#F2F2F2"/>' },
+  ];
+  const CLIENTE = { cor: '#FFD66B', sombra: '#D9A93A', pele: '#E3A67C', calca: '#5A4A8A',
+    frente: '<path d="M-11 -36 Q-13 -50 0 -50 Q13 -50 11 -36 Q8 -44 0 -44 Q-8 -44 -11 -36Z" fill="#8C3B1F"/><circle cx="0" cy="-52" r="4.4" fill="#8C3B1F"/>' };
+  const criar = (v, pai) => { const g = pai || document.createElementNS(NS, 'g'); g.innerHTML = boneco(v); const q = c => g.querySelector(c); return { g, p1: q('.p1'), p2: q('.p2'), b1: q('.b1'), b2: q('.b2'), bal: q('.bal'), chao: q('.chao') }; };
+  const pessoas = VISUAL.map((v, n) => { const p = criar(v), dx = (n - 1) * 33; return { ...p, dx, fase: dx / 10 }; });
+  [0, 2, 1].forEach(n => time.appendChild(pessoas[n].g)); // a QA por cima, para o cartão aparecer
   // cartão da tarefa, carregado pela QA
   const cartao = document.createElementNS(NS, 'g');
-  cartao.innerHTML = '<rect x="7" y="-24" width="15" height="11" rx="2" fill="#FF1F8E"/><text x="14.5" y="-16" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7" font-weight="700" fill="#0A0A0A">?</text>';
+  cartao.innerHTML = '<rect x="6" y="-25" width="19" height="14" rx="3" fill="#FF1F8E" stroke="#fff" stroke-width="1.4"/><text x="15.5" y="-15.2" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="700" fill="#0A0A0A">?</text>';
   pessoas[1].g.appendChild(cartao);
   const cRect = cartao.querySelector('rect'), cText = cartao.querySelector('text');
-  const cliT = document.getElementById('pt-cli-t'), cliente = document.getElementById('pt-cliente');
+  const cli = criar(CLIENTE, document.getElementById('pt-cliente')); cli.dx = 0; cli.fase = 1;
+  const palco = document.getElementById('pt-svg'), longe = document.getElementById('pt-longe'), barco = document.getElementById('pt-barco');
   const passos = [...document.querySelectorAll('#ponte .passo')];
 
   function falar(i, t) {
-    const p = pessoas[i], txt = p.bal.querySelector('text'), r = p.bal.querySelector('rect');
+    const p = i === 'cli' ? cli : pessoas[i], txt = p.bal.querySelector('text'), r = p.bal.querySelector('rect');
     txt.textContent = t || ''; p.bal.setAttribute('opacity', t ? 1 : 0);
-    if (t) { const w = t.length * 5 + 12; r.setAttribute('x', -w / 2); r.setAttribute('width', w); }
+    if (t) { const w = t.length * 4.9 + 14; r.setAttribute('x', -w / 2); r.setAttribute('width', w); }
   }
   function cartaoEstado(c) { cartao.setAttribute('opacity', c ? 1 : 0); if (c) { cText.textContent = c[0]; cRect.setAttribute('fill', c[1]); } }
   function marcar(n) { passos.forEach((p, k) => p.classList.toggle('on', k <= n)); }
@@ -1153,21 +1171,33 @@ document.querySelectorAll('dialog').forEach(d => {
     { x: 267, d: 2200, f: ['', '', ''], c: ['✔', '#1FD65F'], p: 2 },
     { x: 267, d: 1500, f: ['', '', '</> pronto'], c: ['</>', '#A78BFA'], p: 2 },
     { x: 267, d: 1500, f: ['', '✔ testado', ''], c: ['✔', '#1FD65F'], p: 2 },
-    { x: 330, d: 1600, f: ['', '', ''], c: ['✔', '#1FD65F'], p: 3 },
-    { x: 330, d: 2600, f: ['', 'êêê!', ''], c: ['✔', '#1FD65F'], p: 3, cli: '✔ recebido!', festa: true },
-    { x: 330, d: 1800, f: ['', '', ''], c: null, p: 3, cli: 'nos vemos na próxima!' },
+    { x: 322, d: 1600, f: ['', '', ''], c: ['✔', '#1FD65F'], p: 3 },
+    { x: 322, d: 2600, f: ['', 'êêê!', ''], c: ['✔', '#1FD65F'], p: 3, cli: '✔ recebido!', festa: true },
+    { x: 322, d: 1800, f: ['', '', ''], c: null, p: 3, cli: 'nos vemos na próxima!' },
     { x: 52, d: 3200, f: ['', '', ''], c: null, p: 4 },
     { x: 52, d: 1400, f: ['', 'próxima demanda?', ''], c: null, p: 4 },
     { x: 52, d: 900, f: ['bora!', '', ''], c: ['?', '#FF1F8E'], p: 4 },
   ];
+  function mexer(p, x, t, andando, festa, volta) {
+    const s = andando ? Math.sin(t / 110 + p.fase) : 0, pulo = festa ? Math.abs(Math.sin(t / 150 + p.fase * 3)) * 9 : 0;
+    const resp = andando || festa ? 0 : Math.sin(t / 500 + p.fase) * .5; // respiração, quando parados
+    p.g.setAttribute('transform', `translate(${x} ${132 - Math.abs(s) * 1.6 - pulo + resp})${volta ? ' scale(-1 1)' : ''}`);
+    p.bal.setAttribute('transform', volta ? 'scale(-1 1)' : '');
+    p.chao.setAttribute('cy', pulo);
+    p.p1.setAttribute('transform', `rotate(${s * 26} -3.5 -15)`); p.p2.setAttribute('transform', `rotate(${-s * 26} 3.5 -15)`);
+    p.b1.setAttribute('transform', `rotate(${festa ? 150 : -s * 30 + 12} -7 -25)`);
+    p.b2.setAttribute('transform', `rotate(${festa ? -150 : p === pessoas[1] && cartao.getAttribute('opacity') !== '0' ? -50 : s * 30 - 12} 7 -25)`);
+  }
+  // A câmera acompanha o grupo, e o fundo anda mais devagar
+  let cam = null;
   function posicionar(x, t, andando, festa, volta) {
-    pessoas.forEach(p => {
-      const s = andando ? Math.sin(t / 90 + p.fase) : 0;
-      const pulo = festa ? Math.abs(Math.sin(t / 140 + p.fase * 3)) * 7 : 0;
-      p.g.setAttribute('transform', `translate(${x + p.dx} ${132 - (andando ? Math.abs(s) * 1.5 : 0) - pulo})${volta ? ' scale(-1 1)' : ''}`);
-      p.bal.setAttribute('transform', volta ? 'scale(-1 1)' : '');
-      p.p1.setAttribute('x2', -3 + s * 4); p.p2.setAttribute('x2', 3 - s * 4);
-    });
+    pessoas.forEach(p => mexer(p, x + p.dx, t, andando, festa, volta));
+    mexer(cli, 388, t, false, festa, true);
+    const alvo = Math.max(60, Math.min(352, x + (x - 187) * .22));
+    cam = cam === null ? alvo : cam + (alvo - cam) * .08;
+    palco.setAttribute('viewBox', `${(cam - 127).toFixed(2)} 12 254 194`);
+    longe.setAttribute('transform', `translate(${((cam - 200) * .45).toFixed(2)} 0)`);
+    barco.setAttribute('transform', `translate(${200 + Math.sin(t / 5200) * 34} ${168 + Math.sin(t / 700)}) rotate(${Math.sin(t / 900) * 4})`);
   }
   // Confete saindo do cliente
   const svg = time.ownerSVGElement, CORES = ['#FF1F8E', '#1FD65F', '#A78BFA', '#EDEDED'];
@@ -1177,7 +1207,7 @@ document.querySelectorAll('dialog').forEach(d => {
       r.setAttribute('width', 3); r.setAttribute('height', 5); r.setAttribute('fill', CORES[n % CORES.length]);
       svg.appendChild(r);
       const ang = -Math.PI / 2 + (Math.random() - .5) * 2.2, v = 2 + Math.random() * 3.2;
-      return { r, x: 345, y: 100, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, rot: Math.random() * 360, vr: (Math.random() - .5) * 20 };
+      return { r, x: 372, y: 84, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, rot: Math.random() * 360, vr: (Math.random() - .5) * 20 };
     });
     let n = 0;
     (function cai() {
@@ -1187,7 +1217,7 @@ document.querySelectorAll('dialog').forEach(d => {
     })();
   }
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    posicionar(133, 0, false); falar(1, 'e se der erro?'); marcar(1); return;
+    cartaoEstado(['?', '#FF1F8E']); posicionar(133, 0, false); falar(1, 'e se der erro?'); marcar(1); return;
   }
   posicionar(52, 0, false);
   let i = 0, ini = performance.now(), de = roteiro[0].x, aplicado = -1;
@@ -1195,7 +1225,7 @@ document.querySelectorAll('dialog').forEach(d => {
     const r = roteiro[i];
     if (aplicado !== i) {
       r.f.forEach((f, k) => falar(k, f)); cartaoEstado(r.c); marcar(r.p);
-      cliT.textContent = r.cli || ''; cliente.setAttribute('opacity', r.cli ? 1 : .5);
+      falar('cli', r.cli);
       if (r.festa) confete();
       aplicado = i;
     }
@@ -1211,11 +1241,10 @@ document.querySelectorAll('dialog').forEach(d => {
 (function () {
   const car = document.getElementById('pilares'); if (!car) return;
   const trilho = car.querySelector('.pilares'), itens = [...trilho.children];
-  const [ant, prox] = car.querySelectorAll('.car-btn'), num = car.querySelector('.car-num'), dots = car.querySelector('.car-dots');
+  const [ant, prox] = car.querySelectorAll('.car-btn'), num = car.querySelector('.car-num');
   let atual = 0;
   itens.forEach((it, i) => {
     it.setAttribute('aria-roledescription', 'slide'); it.setAttribute('aria-label', (i + 1) + ' de ' + itens.length);
-    const d = document.createElement('button'); d.tabIndex = -1; d.addEventListener('click', () => ir(i)); dots.appendChild(d);
     it.addEventListener('click', () => ir(i));
   });
   function ir(i) {
@@ -1230,7 +1259,6 @@ document.querySelectorAll('dialog').forEach(d => {
       it.setAttribute('aria-hidden', pos !== 0);
     });
     num.textContent = (atual + 1) + ' / ' + itens.length;
-    [...dots.children].forEach((d, k) => d.classList.toggle('on', k === atual));
   }
   ant.addEventListener('click', () => ir(atual - 1)); prox.addEventListener('click', () => ir(atual + 1));
   trilho.addEventListener('keydown', e => {
@@ -1324,10 +1352,8 @@ document.querySelectorAll('dialog').forEach(d => {
 (function () {
   const trilho = document.querySelector('#pilares .pilares'); if (!trilho) return;
   function ajustar() {
-    const itens = [...trilho.children];
-    const maior = Math.max(...itens.map(i => i.offsetHeight));
-    itens.forEach(i => { i.style.minHeight = maior + 'px'; });
-    trilho.style.height = (maior + 40) + 'px';
+    const maior = Math.max(...[...trilho.querySelectorAll('.p-txt')].map(x => x.offsetHeight));
+    trilho.style.setProperty('--alt', (maior + 2) + 'px');
   }
   ajustar(); addEventListener('resize', ajustar);
   if (document.fonts) document.fonts.ready.then(ajustar);
