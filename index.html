@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="versao" content="202612232225">
+<meta name="versao" content="202612232240">
 <script>
 // Ao atualizar, sempre começa do topo (o celular tentava voltar para onde estava ou para o #seção do endereço)
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -691,6 +691,18 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 .pt-quem i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; }
 @media (max-width: 600px) { .pt-legenda { padding: 22px 20px 0; } .pt-quem { margin: 18px 20px 0; } }
 @media (prefers-reduced-motion: reduce) { .passo { transition: none; } }
+/* Nome da ideia com respiro dentro do cartão pequeno */
+@media (min-width: 601px) {
+  #pilares .pilares { --mini: 92px; --vao: 10px; }
+  #pilares .pilar:not(.centro) { height: 124px; }
+  #pilares .pilar:not(.centro) .p-ico { top: 48px; }
+  #pilares .p-nome { bottom: 20px; font-size: 11px; letter-spacing: -.01em; }
+}
+@media (min-width: 1001px) and (max-width: 1199px) {
+  #pilares .pilares { --mini: 68px; }
+  #pilares .pilar:not(.centro) { height: 96px; }
+  #pilares .p-nome { display: none; }
+}
 </style>
 </head>
 <body>
