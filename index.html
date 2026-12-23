@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="versao" content="202612231530">
+<meta name="versao" content="202612231600">
 <script>
 // Ao atualizar, sempre começa do topo (o celular tentava voltar para onde estava ou para o #seção do endereço)
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -98,7 +98,7 @@ img { max-width: 100%; display: block; }
 .hero { position: relative; overflow: hidden; min-height: 100vh; display: flex; align-items: center; padding: 110px 0 70px; background: var(--bg); }
 .hero > .wrap { position: relative; z-index: 1; }
 #grade { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; background:
+.hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, var(--bg), transparent 200px),
   radial-gradient(720px at 0 12%, color-mix(in srgb, var(--verde) 26%, transparent), transparent),
   radial-gradient(760px at 100% 92%, color-mix(in srgb, var(--lilas) 30%, transparent), transparent); }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 56px; align-items: center; }
@@ -106,8 +106,14 @@ img { max-width: 100%; display: block; }
 @keyframes pulso { from { transform: scale(1); opacity: .7; } to { transform: scale(2); opacity: 0; } }
 
 /* Brilho nas bordas e grão, como nos slides */
-section.block, .contact { position: relative; isolation: isolate; background: radial-gradient(720px at 0 18%, color-mix(in srgb, var(--cor) var(--brilho), transparent), transparent), radial-gradient(720px at 100% 88%, color-mix(in srgb, var(--cor) var(--brilho), transparent), transparent), var(--bg); }
-section.block::before, .contact::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .09; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+/* Passagem entre seções: --antes é o fundo da seção de cima; o degradê sai dele, passa pela cor da seção e some.
+   Embaixo o brilho apaga até o fundo liso, para emendar sem risco com a próxima. */
+[data-theme="claro"] { --antes: #0A0A0A; }
+[data-theme="escuro"] { --antes: #EDEDED; }
+section.block, .contact, footer { --passagem: 240px; }
+section.block, .contact { scroll-margin-top: calc(var(--passagem) * -.8); } /* o menu leva ao texto, não ao degradê */
+section.block, .contact { position: relative; isolation: isolate; background: linear-gradient(var(--antes), color-mix(in oklab, var(--antes) 82%, var(--cor)) calc(var(--passagem) * .2), color-mix(in oklab, var(--antes) 48%, var(--cor)) calc(var(--passagem) * .45), color-mix(in srgb, var(--cor) 38%, transparent) calc(var(--passagem) * .72), transparent var(--passagem)), linear-gradient(to top, var(--bg), transparent 200px), radial-gradient(720px at 0 18%, color-mix(in srgb, var(--cor) var(--brilho), transparent), transparent), radial-gradient(720px at 100% 88%, color-mix(in srgb, var(--cor) var(--brilho), transparent), transparent), var(--bg); }
+section.block::before, .contact::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .09; -webkit-mask: linear-gradient(transparent, #000 240px calc(100% - 200px), transparent); mask: linear-gradient(transparent, #000 240px calc(100% - 200px), transparent); background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
 [data-theme="claro"].block::before, [data-theme="claro"].contact::before { opacity: .2; mix-blend-mode: multiply; }
 .eyebrow, .sec-label { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 7px 16px; background: var(--cor); color: var(--preto); font: 600 12px/1.4 var(--mono); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 24px; }
 .hero h1 { font: 700 clamp(40px, 6.2vw, 76px)/1.16 var(--titulo); letter-spacing: -.035em; margin-bottom: 24px; }
@@ -140,7 +146,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--cor-texto); out
 .term-body .ok b { color: var(--cor-texto); font-weight: 600; }
 
 /* ── Seções ────────────────────────────── */
-section.block { padding: 112px 0; }
+section.block { padding: 288px 0 112px; }
 .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 40px; flex-wrap: wrap; }
 .sec-head h2 { font: 700 clamp(31px, 4.4vw, 50px)/1.2 var(--titulo); letter-spacing: -.03em; }
 .sec-head p { color: var(--text-2); max-width: 370px; font-size: 17px; }
@@ -234,7 +240,7 @@ dialog::backdrop { background: rgba(0,0,0,.7); backdrop-filter: blur(4px); }
 /* ── Competências ─────────────────────── */
 
 /* ── Contato ───────────────────────────── */
-.contact { padding: 112px 0; }
+.contact { padding: 288px 0 112px; }
 .contact-card { border-radius: 36px; overflow: hidden; background: var(--cor); color: var(--preto); }
 .contact-main { position: relative; overflow: hidden; padding: 48px; color: var(--preto); }
 #grade-contato { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -254,8 +260,8 @@ dialog::backdrop { background: rgba(0,0,0,.7); backdrop-filter: blur(4px); }
 
 .seta { margin-left: auto; color: var(--text-3); font-size: 18px; transition: transform .2s, color .2s; }
 @media (max-width: 900px) { .contact-card { grid-template-columns: 1fr; } }
-@media (max-width: 680px) { .contact-main { padding: 30px 22px; } .c-link { padding: 20px 22px; } .contact { padding: 72px 0; } }
-footer { background: var(--bg); padding: 28px 0; color: var(--text-3); font-size: 14px; }
+@media (max-width: 680px) { .contact-main { padding: 30px 22px; } .c-link { padding: 20px 22px; } .contact { padding: 206px 0 72px; } }
+footer { background: linear-gradient(var(--antes), color-mix(in oklab, var(--antes) 40%, var(--rosa)) calc(var(--passagem) * .4), color-mix(in oklab, var(--bg) 80%, var(--rosa)) calc(var(--passagem) * .75), var(--bg) var(--passagem)), var(--bg); padding: calc(var(--passagem) + 28px) 0 28px; color: var(--text-3); font-size: 14px; }
 footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
@@ -274,7 +280,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   .menu a { padding: 11px 14px; }
   .menu-btn { display: block; }
   
-  section.block { padding: 80px 0; }
+  section.block, .contact, footer { --passagem: 170px; }
+  section.block { padding: 206px 0 72px; }
   .hero { padding-top: 96px; }
   
 }
