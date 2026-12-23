@@ -1,3 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="versao" content="202612231530">
+<script>
+// Ao atualizar, sempre começa do topo (o celular tentava voltar para onde estava ou para o #seção do endereço)
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+addEventListener('load', () => scrollTo(0, 0));
+</script>
+<script>
+// Se o navegador mostrou uma versão antiga guardada, busca a atual e recarrega uma vez
+(function () {
+  try {
+    var atual = document.querySelector('meta[name="versao"]').content;
+    fetch(location.pathname, { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
+      var m = t.match(/name="versao" content="(\d+)"/);
+      if (m && m[1] !== atual && sessionStorage.getItem('recarregou') !== m[1]) {
+        sessionStorage.setItem('recarregou', m[1]);
+        location.reload();
+      }
+    }).catch(function () {});
+  } catch (e) {}
+})();
+</script>
+
+<title>Thamires Azevedo · @qa.thami</title>
+<meta name="description" content="Thamires Azevedo, QA e criadora do @qa.thami. Conteúdo, palestras e ferramentas para quem quer aprender qualidade de software na prática.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://azevedothamirest.github.io/">
+<meta property="og:title" content="Thamires Azevedo · @qa.thami">
+<meta property="og:description" content="Thamires Azevedo, QA e criadora do @qa.thami. Conteúdo, palestras e ferramentas para quem quer aprender qualidade de software na prática.">
+<meta property="og:image" content="https://azevedothamirest.github.io/assets/palestras/tdc-2024.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg?v=4" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png?v=4" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=4">
+<link rel="preload" href="assets/fontes/SpaceGrotesk-500_700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Design system do qa.thami: cores, letras e temas. O resto da página só usa estas variáveis. */
 @font-face { font-family: 'Space Grotesk'; src: url(assets/fontes/SpaceGrotesk-500_700.woff2) format('woff2'); font-weight: 500 700; font-display: swap; }
