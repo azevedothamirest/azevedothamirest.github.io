@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="versao" content="202612231930">
+<meta name="versao" content="202612231950">
 <script>
 // Ao atualizar, sempre começa do topo (o celular tentava voltar para onde estava ou para o #seção do endereço)
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -38,9 +38,9 @@ addEventListener('load', () => scrollTo(0, 0));
 <meta property="og:image" content="https://azevedothamirest.github.io/assets/palestras/tdc-2024.jpg">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/icone-ta.svg?v=2" type="image/svg+xml">
-<link rel="icon" href="assets/icone-ta-32.png?v=2" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="assets/icone-ta-180.png?v=2">
+<link rel="icon" href="assets/icone-ta.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="assets/icone-ta-32.png?v=3" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icone-ta-180.png?v=3">
 <link rel="preload" href="assets/fontes/SpaceGrotesk-500_700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Design system do qa.thami: cores, letras e temas. O resto da página só usa estas variáveis. */
@@ -52,6 +52,7 @@ addEventListener('load', () => scrollTo(0, 0));
 @font-face { font-family: 'Mrs Saint Delafield'; src: url(assets/fontes/MrsSaintDelafield-400.woff2) format('woff2'); font-display: swap; }
 :root {
   --verde: #1FD65F; --lilas: #A78BFA; --rosa: #FF1F8E; --preto: #0A0A0A;
+  --sombra: 0 1px 3px rgba(0,0,0,.06), 0 8px 20px rgba(0,0,0,.08); /* única sombra do site, bem sutil */
   --mistura: linear-gradient(120deg, var(--verde) 5%, var(--lilas) 52%, var(--rosa) 95%); /* as três cores juntas: só na marca e no botão de contato */
   --radius: 20px;
   --titulo: 'Space Grotesk', system-ui, sans-serif;
@@ -126,7 +127,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--cor-texto); out
 .btn-solid { background: var(--cor); color: var(--preto); border-color: var(--cor); }
 .btn-solid:hover { border-color: var(--text); }
 
-.terminal { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: 0 40px 80px rgba(0,0,0,.55); }
+.terminal { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--sombra); }
 .term-bar { display: flex; align-items: center; gap: 7px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
 .term-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-2); }
 /* Botões de janela no estilo macOS: vermelho, amarelo, verde */
@@ -255,7 +256,6 @@ dialog[open] { animation: abrir .2s ease; }
 .contact { padding: 96px 0; }
 .contact-card { border-radius: 36px; overflow: hidden; background: var(--cor); color: var(--preto); }
 .contact-main { position: relative; overflow: hidden; padding: 48px; color: var(--preto); }
-#grade-contato { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .contact-main > *:not(canvas) { position: relative; }
 
 .contact h2 { font: 700 clamp(34px, 4.8vw, 52px)/1.12 var(--titulo); letter-spacing: -.035em; }
@@ -427,7 +427,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 
 /* Fotos de palestras como polaroids: a do meio em destaque */
 .pola-palco { position: relative; height: 430px; overflow: hidden; touch-action: pan-y; }
-.polaroid { position: absolute; top: 18px; left: 50%; width: 270px; margin: 0 0 0 -135px; background: #F7F4EE; padding: 12px 12px 0; border-radius: 4px; box-shadow: 0 18px 40px rgba(0,0,0,.45); cursor: pointer;
+.polaroid { position: absolute; top: 18px; left: 50%; width: 270px; margin: 0 0 0 -135px; background: #F7F4EE; padding: 12px 12px 0; border-radius: 4px; box-shadow: var(--sombra); cursor: pointer;
   transition: transform .55s cubic-bezier(.2,.7,.2,1), opacity .45s, filter .45s; transform: translateX(calc(var(--pos, 0) * 230px)) scale(.78) rotate(var(--tilt)); opacity: .55; filter: grayscale(.4) brightness(.8); z-index: 1; }
 .polaroid img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 25%; display: block; border-radius: 2px; }
 .polaroid figcaption { color: #1C1917; padding: 12px 4px 16px; min-height: 64px; }
@@ -456,7 +456,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 
 /* Perfil: polaroids pequenas passando sozinhas */
 .mini-palco { position: relative; height: 262px; margin: 0 0 12px; overflow: hidden; }
-.mini-pola { position: absolute; top: 10px; left: 50%; width: 190px; margin: 0 0 0 -95px; background: #F7F4EE; padding: 9px 9px 0; border-radius: 3px; box-shadow: 0 14px 30px rgba(0,0,0,.45);
+.mini-pola { position: absolute; top: 10px; left: 50%; width: 190px; margin: 0 0 0 -95px; background: #F7F4EE; padding: 9px 9px 0; border-radius: 3px; box-shadow: var(--sombra);
   transform: translateX(calc(var(--pos, 0) * 150px)) scale(.8) rotate(var(--tilt)); opacity: .5; filter: grayscale(.4) brightness(.8); transition: transform .8s cubic-bezier(.2,.7,.2,1), opacity .6s, filter .6s; z-index: 1; }
 .mini-pola img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 25%; display: block; }
 .mini-pola figcaption { font: 700 16px 'Caveat', 'Segoe Print', cursive; color: #1C1917; padding: 8px 2px 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -485,7 +485,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 #pilares .pilares { display: block; position: relative; height: 250px; overflow: hidden; scroll-snap-type: none; touch-action: pan-y; border-radius: 0; }
 #pilares .pilares .pilar { position: absolute; top: 14px; left: 50%; width: min(520px, 60%); min-height: 0; height: 210px; margin: 0; transform: translateX(calc(-50% + var(--pos, 0) * 62%)) scale(.78); opacity: .35; filter: saturate(.4); cursor: pointer;
   transition: transform .55s cubic-bezier(.2,.7,.2,1), opacity .45s, filter .45s, border-color .45s, box-shadow .45s; z-index: 1; overflow: hidden; }
-#pilares .pilares .pilar.centro { transform: translateX(-50%) scale(1); opacity: 1; filter: none; z-index: 3; cursor: default; border-color: color-mix(in srgb, var(--cor) 45%, transparent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--cor) 6%, transparent), 0 20px 50px rgba(0,0,0,.4); background: linear-gradient(135deg, color-mix(in srgb, var(--cor) 10%, transparent), color-mix(in srgb, var(--cor) 2%, transparent) 60%), var(--card); }
+#pilares .pilares .pilar.centro { transform: translateX(-50%) scale(1); opacity: 1; filter: none; z-index: 3; cursor: default; border-color: color-mix(in srgb, var(--cor) 45%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--cor) 50%, transparent), var(--sombra); background: linear-gradient(135deg, color-mix(in srgb, var(--cor) 10%, transparent), color-mix(in srgb, var(--cor) 2%, transparent) 60%), var(--card); }
 #pilares .pilares .pilar.vizinho { z-index: 2; }
 #pilares .pilares .pilar.longe { opacity: 0; pointer-events: none; }
 #pilares .pilar .n { color: var(--cor-texto); }
@@ -514,7 +514,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 .lt-head p { color: var(--text-2); font-size: 16px; }
 .lt-cta { margin-top: 16px; background: var(--text); border-color: var(--text); color: var(--bg); }
 @media (max-width: 900px) { .contato-grid { grid-template-columns: 1fr; } .contato-term { position: static; } }
-.contato-term .terminal { box-shadow: 0 30px 60px rgba(0,0,0,.45); }
+.contato-term .terminal { box-shadow: var(--sombra); }
 
 /* Currículo: PT e EN lado a lado */
 
@@ -532,11 +532,11 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 .contato-grid .c-link:not(.c-cv) { flex: none; padding: 0; border: 0; background: none; }
 .contato-grid .c-link:not(.c-cv) .c-txt, .contato-grid .c-link:not(.c-cv) .seta { display: none; }
 .contato-grid .c-link:not(.c-cv) .c-ic { width: 48px; height: 48px; border-radius: 14px; transition: transform .15s, box-shadow .15s; }
-.contato-grid .c-link:not(.c-cv):hover .c-ic { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,.4); }
+.contato-grid .c-link:not(.c-cv):hover .c-ic { transform: translateY(-3px); box-shadow: var(--sombra); }
 .contato-grid .c-link:not(.c-cv):focus-visible .c-ic { outline: 2px solid var(--cor-texto); outline-offset: 3px; }
 
 /* Topo: foto em polaroid */
-.hero-pola { justify-self: center; width: min(360px, 100%); background: #F7F4EE; padding: 14px 14px 0; border-radius: 4px; box-shadow: 0 30px 70px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.04); rotate: 3deg; transition: rotate .4s cubic-bezier(.2,.7,.2,1), scale .4s, opacity .7s, transform .7s; }
+.hero-pola { justify-self: center; width: min(360px, 100%); background: #F7F4EE; padding: 14px 14px 0; border-radius: 4px; box-shadow: var(--sombra); rotate: 3deg; transition: rotate .4s cubic-bezier(.2,.7,.2,1), scale .4s, opacity .7s, transform .7s; }
 .hero-pola:hover { rotate: 0deg; scale: 1.02; }
 .hero-pola img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 30%; display: block; border-radius: 2px; }
 @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .hero-pola { width: min(280px, 80%); order: -1; margin-bottom: 8px; } }
@@ -549,7 +549,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 #pilares .pilares .pilar .p-ico svg { width: 26px; height: 26px; fill: none; stroke: var(--cor-texto); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 #pilares .pilares .pilar h3 { font: 700 26px/1.2 var(--titulo); letter-spacing: -.02em; margin: 6px 0 10px; }
 #pilares .pilares .pilar .n { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
-#pilares .pilares .pilar.centro { box-shadow: 0 0 0 1px color-mix(in srgb, var(--cor) 50%, transparent), 0 0 60px color-mix(in srgb, var(--cor) 22%, transparent), 0 24px 60px rgba(0,0,0,.5); background: radial-gradient(400px 200px at 0% 0%, color-mix(in srgb, var(--cor) 22%, transparent), transparent 70%), linear-gradient(135deg, color-mix(in srgb, var(--cor) 10%, transparent), color-mix(in srgb, var(--cor) 2%, transparent) 60%), var(--card); }
+#pilares .pilares .pilar.centro { box-shadow: 0 0 0 1px color-mix(in srgb, var(--cor) 50%, transparent), var(--sombra); background: radial-gradient(400px 200px at 0% 0%, color-mix(in srgb, var(--cor) 22%, transparent), transparent 70%), linear-gradient(135deg, color-mix(in srgb, var(--cor) 10%, transparent), color-mix(in srgb, var(--cor) 2%, transparent) 60%), var(--card); }
 @media (max-width: 600px) { #pilares .pilares { height: 360px; } #pilares .pilares .pilar { height: 320px; padding: 92px 22px 22px; } #pilares .pilares .pilar .p-ico { left: 22px; top: 22px; width: 48px; height: 48px; } #pilares .pilares .pilar h3 { font-size: 21px; } }
 .hero-pola figcaption { font-family: 'Mrs Saint Delafield', cursive; font-size: 46px; color: #1C1917; text-align: center; white-space: nowrap; height: 62px; display: grid; place-items: center; line-height: 1; }
 @media (max-width: 900px) { .hero-pola figcaption { font-size: 38px; height: 54px; } }
@@ -908,7 +908,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       <div class="contato-grid">
       <div class="contact-card">
         <div class="contact-main">
-          <canvas id="grade-contato" aria-hidden="true"></canvas>
           <h2>Bora fazer algo juntos?</h2>
           <p>Convite para palestra, evento, parceria de conteúdo ou só uma conversa sobre qualidade e carreira em QA? É só me chamar por qualquer um dos canais.</p>
           <div class="ev-temas-box"><b>Temas que eu falo</b>
@@ -1029,7 +1028,6 @@ function gradeOndulada(cv, { cel = 48, amp = 9, vel = .006, alfa = .07, rgb = '2
   requestAnimationFrame(quadro);
 }
 gradeOndulada(document.getElementById('grade'));
-gradeOndulada(document.getElementById('grade-contato'), { cel: 34, amp: 16, vel: .012, alfa: .07, rgb: '10,10,10' });
 
 // Borda da navegação ao rolar
 const nav = document.getElementById('nav');
