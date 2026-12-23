@@ -6,12 +6,12 @@
 
 **QA, criadora do [@qa.thami](https://www.instagram.com/qa.thami/) e palestrante.<br>Conteúdo, palestras e ferramentas para quem quer aprender qualidade de software na prática.**
 
-[![Abrir o site](https://img.shields.io/badge/Abrir%20o%20site-azevedothamirest.github.io-A78BFA?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=1C1C1C)](https://azevedothamirest.github.io)
+[![Abrir o site](https://img.shields.io/badge/Abrir%20o%20site-azevedothamirest.github.io-1FD65F?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=0A0A0A)](https://azevedothamirest.github.io)
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=1C1C1C)
-![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222222?style=flat-square&logo=githubpages&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-0A0A0A?style=flat-square&logo=html5&logoColor=1FD65F)
+![CSS3](https://img.shields.io/badge/CSS3-0A0A0A?style=flat-square&logo=css3&logoColor=A78BFA)
+![JavaScript](https://img.shields.io/badge/JavaScript-0A0A0A?style=flat-square&logo=javascript&logoColor=FF1F8E)
+![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-0A0A0A?style=flat-square&logo=githubpages&logoColor=EDEDED)
 
 </div>
 
@@ -34,8 +34,10 @@ Página **estática e sem build**: um único `index.html` com CSS e JavaScript, 
 azevedothamirest.github.io/
 ├── index.html        ← o site inteiro
 ├── serve.js          ← servidor local para desenvolvimento
-└── assets/           ← logo, ícones e fotos das palestras
+└── assets/           ← logo, ícones, letras e fotos das palestras
 ```
+
+O visual segue o **design system do @qa.thami**: Space Grotesk e IBM Plex, seções que alternam entre escuro e claro, uma cor de destaque por seção (verde `#1FD65F`, lilás `#A78BFA` ou rosa `#FF1F8E`) e marca-texto na frase-chave. Cores e letras ficam em variáveis no começo do CSS; cada seção escolhe o tema com `data-theme` e a cor com `data-cor`.
 
 ## 💻 Rodar localmente
 
