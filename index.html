@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="versao" content="202612232110">
+<meta name="versao" content="202612232130">
 <script>
 // Ao atualizar, sempre começa do topo (o celular tentava voltar para onde estava ou para o #seção do endereço)
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -669,6 +669,14 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   .contato-term .terminal, .contato-term .terminal * { line-height: 2.15; }
   .contato-term .terminal pre, .contato-term .terminal code, .contato-term .terminal div { font-size: clamp(12px, 1.02vw, 14.5px); }
 }
+/* Cartões dos lados: nome da ideia e um pulsar leve, para convidar ao clique */
+#pilares .pilar:not(.centro) { height: 112px; border: 1.5px solid color-mix(in srgb, var(--cor) 50%, transparent); background: color-mix(in srgb, var(--cor) 10%, var(--card)); animation: convite 2.8s ease-in-out infinite; }
+#pilares .pilar:not(.centro):is(:hover, :focus-visible) { animation: none; transform: translate(-50%, -50%) scale(1.1); background: color-mix(in srgb, var(--cor) 26%, var(--card)); border-color: var(--cor); outline: none; }
+#pilares .p-nome { position: absolute; left: 0; right: 0; bottom: 11px; text-align: center; font: 600 10.5px/1 var(--font); color: var(--text); transition: opacity .15s; }
+#pilares .centro .p-nome { opacity: 0; }
+@keyframes convite { 0%, 60%, 100% { transform: translate(-50%, -50%); } 80% { transform: translate(-50%, -50%) scale(1.07); } }
+@media (max-width: 600px) { #pilares .pilar:not(.centro) { height: 76px; } #pilares .p-nome { display: none; } }
+@media (prefers-reduced-motion: reduce) { #pilares .pilar:not(.centro) { animation: none; } }
 </style>
 </head>
 <body>
@@ -755,28 +763,25 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
         <div class="pt-cena">
           <svg viewBox="-67 12 254 194" id="pt-svg" role="img" aria-label="Produto, QA e Dev atravessam juntos a ponte do backlog até o cliente, conversando em cada etapa">
       <defs>
-        <linearGradient id="pt-ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15121F"/><stop offset="1" stop-color="#2B2143"/></linearGradient>
-        <linearGradient id="pt-agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#174A33"/><stop offset="1" stop-color="#0C2218"/></linearGradient>
+        <linearGradient id="pt-ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6EC3F0"/><stop offset="1" stop-color="#DDF3FC"/></linearGradient>
+        <linearGradient id="pt-agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E9BD6"/><stop offset="1" stop-color="#14639B"/></linearGradient>
       </defs>
-      <rect x="-600" y="-300" width="1700" height="312" fill="#15121F"/><rect x="-600" y="10" width="1700" height="160" fill="url(#pt-ceu)"/>
-      <g id="pt-longe">
-        <g fill="#F2F2F2" opacity=".6"><circle cx="-40" cy="30" r="1"/><circle cx="6" cy="50" r=".8"/><circle cx="40" cy="24" r="1.2"/><circle cx="92" cy="38" r=".8"/><circle cx="150" cy="26" r="1"/><circle cx="196" cy="44" r="1.2"/><circle cx="238" cy="24" r=".8"/><circle cx="286" cy="36" r="1"/><circle cx="330" cy="22" r="1.1"/><circle cx="372" cy="46" r=".8"/><circle cx="420" cy="28" r="1"/></g>
-        <path d="M84 24 a12 12 0 1 0 12 15 a10 10 0 0 1 -12 -15Z" fill="#C4B5FD" transform="translate(110 -8) scale(.95)"/>
-        <path d="M-600 132 V118 Q-60 84 0 112 T120 104 T240 110 T360 100 T480 112 T1100 100 V140 H-600Z" fill="#3A2E5C" opacity=".6"/>
-      </g>
+      <rect x="-600" y="-300" width="1700" height="312" fill="#6EC3F0"/><rect x="-600" y="10" width="1700" height="160" fill="url(#pt-ceu)"/>
+      <g id="pt-longe"><circle cx="196" cy="24" r="17" fill="#FFE9A8" opacity=".6"/><circle cx="196" cy="24" r="12" fill="#FFD23F"/><g transform="translate(-20 40) scale(1)" fill="#fff" opacity=".95"><rect x="-20" y="-6" width="40" height="12" rx="6"/><circle cx="-7" cy="-7" r="8"/><circle cx="6" cy="-9" r="10"/></g><g transform="translate(64 26) scale(0.8)" fill="#fff" opacity=".95"><rect x="-20" y="-6" width="40" height="12" rx="6"/><circle cx="-7" cy="-7" r="8"/><circle cx="6" cy="-9" r="10"/></g><g transform="translate(262 34) scale(1.05)" fill="#fff" opacity=".95"><rect x="-20" y="-6" width="40" height="12" rx="6"/><circle cx="-7" cy="-7" r="8"/><circle cx="6" cy="-9" r="10"/></g><g transform="translate(340 22) scale(0.75)" fill="#fff" opacity=".95"><rect x="-20" y="-6" width="40" height="12" rx="6"/><circle cx="-7" cy="-7" r="8"/><circle cx="6" cy="-9" r="10"/></g><g transform="translate(420 44) scale(1)" fill="#fff" opacity=".95"><rect x="-20" y="-6" width="40" height="12" rx="6"/><circle cx="-7" cy="-7" r="8"/><circle cx="6" cy="-9" r="10"/></g>
+        <path d="M-600 132 V112 Q-60 76 0 104 T120 96 T240 104 T360 92 T480 106 T1100 94 V160 H-600Z" fill="#A9DDB5"/><path d="M-600 140 V124 Q-30 100 40 118 T190 112 T330 120 T470 110 T1100 116 V160 H-600Z" fill="#7CC98F"/></g>
       <rect x="-600" y="156" width="1700" height="600" fill="url(#pt-agua)"/>
-      <g fill="none" stroke-width="1.4" stroke-linecap="round"><path stroke="#1FD65F" stroke-opacity="0.6" d="M-10 164 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/><path stroke="#1FD65F" stroke-opacity="0.35" d="M-10 176 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/><path stroke="#A78BFA" stroke-opacity="0.28" d="M-10 188 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/><path stroke="#1FD65F" stroke-opacity="0.25" d="M-10 200 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/><path stroke="#1FD65F" stroke-opacity="0.2" d="M-10 214 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/></g>
-      <g id="pt-barco"><path d="M-11 0 H11 L7 7 H-7Z" fill="#FF1F8E"/><path d="M0 -13 V0 H-8Z" fill="#F2F2F2"/><path d="M1.5 -10 V0 H7Z" fill="#D9D9D9"/></g>
-      <g fill="#241C38" stroke="#6E5FA3" stroke-width="1.2"><path d="M127 136 h12 v300 h-12Z"/><path d="M261 136 h12 v300 h-12Z"/><rect x="128" y="62" width="10" height="74" rx="3"/><rect x="262" y="62" width="10" height="74" rx="3"/></g>
-      <path d="M-600 132 H60 Q68 170 86 440 H-600Z" fill="#2A2340"/><path d="M1100 132 H340 Q332 170 314 440 H1100Z" fill="#2A2340"/>
-      <path d="M-600 132 H62 q-2 7 -8 5 t-12 1 t-12 -1 t-12 1 t-12 -1 t-12 1 t-12 -1 t-12 1 t-12 -1 t-12 1 t-12 -1 H-600Z" fill="#1FA653"/><path d="M1100 132 H338 q2 7 8 5 t12 1 t12 -1 t12 1 t12 -1 t12 1 t12 -1 t12 1 t12 -1 t12 1 t12 -1 H1100Z" fill="#1FA653"/>
-      <path d="M58 130 Q100 126 133 66 Q200 124 267 66 Q300 126 342 130" fill="none" stroke="#A78BFA" stroke-width="2.2"/>
-      <g stroke="#6E5FA3" stroke-width="1.2"><path d="M84 123 V132"/><path d="M102 109 V132"/><path d="M118 89 V132"/><path d="M152 82 V132"/><path d="M170 91 V132"/><path d="M200 95 V132"/><path d="M230 91 V132"/><path d="M248 82 V132"/><path d="M282 89 V132"/><path d="M298 109 V132"/><path d="M316 123 V132"/></g>
-      <rect x="54" y="132" width="292" height="7" rx="3" fill="#4B3F73"/><path d="M57 133 H343" stroke="#A78BFA" stroke-width="1.5" stroke-linecap="round"/>
-      <g font-family="IBM Plex Mono, monospace" font-size="7.5" font-weight="600" text-anchor="middle" fill="#0A0A0A"><rect x="101" y="46" width="64" height="14" rx="7" fill="#A78BFA"/><text x="133" y="55.5">refinamento</text><rect x="226" y="46" width="82" height="14" rx="7" fill="#A78BFA"/><text x="267" y="55.5">desenvolvimento</text></g>
+      <g fill="none" stroke-width="1.4" stroke-linecap="round"><path stroke="#fff" stroke-opacity="0.6" d="M-10 164 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/><path stroke="#fff" stroke-opacity="0.35" d="M-10 176 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/><path stroke="#fff" stroke-opacity="0.28" d="M-10 188 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/><path stroke="#fff" stroke-opacity="0.25" d="M-10 200 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/><path stroke="#fff" stroke-opacity="0.2" d="M-10 214 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/></g>
+      <g id="pt-barco"><path d="M0 -31 V-2" stroke="#7A4A25" stroke-width="2" stroke-linecap="round"/><path d="M0 -32 l8 2.5 l-8 2.5Z" fill="#FF1F8E"/><path d="M-2 -26 Q-6 -13 -16 -6 H-2Z" fill="#fff" stroke="#D5DEE6" stroke-width=".7" stroke-linejoin="round"/><path d="M2 -24 Q12 -16 13 -6 H2Z" fill="#FFD23F"/><path d="M-19 -3 H19 Q16 8 8 8 H-9 Q-16 8 -19 -3Z" fill="#D9482B"/><path d="M-18.5 -1.5 H18.5" stroke="#fff" stroke-width="2"/><path d="M-26 8 q6.5 -4 13 0 t13 0 t13 0 t13 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/></g>
+      <g fill="#B9C0C7" stroke="#7F8A94" stroke-width="1.2"><path d="M127 136 h12 v300 h-12Z"/><path d="M261 136 h12 v300 h-12Z"/><rect x="128" y="62" width="10" height="74" rx="3"/><rect x="262" y="62" width="10" height="74" rx="3"/></g>
+      <path d="M-600 132 H60 Q68 170 86 440 H-600Z" fill="#A9744A"/><path d="M1100 132 H340 Q332 170 314 440 H1100Z" fill="#A9744A"/>
+      <path d="M-600 132 H62 q-2 7 -8 5 t-12 1 t-12 -1 t-12 1 t-12 -1 t-12 1 t-12 -1 t-12 1 t-12 -1 t-12 1 t-12 -1 H-600Z" fill="#3DB35A"/><path d="M1100 132 H338 q2 7 8 5 t12 1 t12 -1 t12 1 t12 -1 t12 1 t12 -1 t12 1 t12 -1 t12 1 t12 -1 H1100Z" fill="#3DB35A"/>
+      <path d="M58 130 Q100 126 133 66 Q200 124 267 66 Q300 126 342 130" fill="none" stroke="#5B6670" stroke-width="2.4"/>
+      <g stroke="#7F8A94" stroke-width="1.2"><path d="M84 123 V132"/><path d="M102 109 V132"/><path d="M118 89 V132"/><path d="M152 82 V132"/><path d="M170 91 V132"/><path d="M200 95 V132"/><path d="M230 91 V132"/><path d="M248 82 V132"/><path d="M282 89 V132"/><path d="M298 109 V132"/><path d="M316 123 V132"/></g>
+      <rect x="54" y="132" width="292" height="7" rx="2" fill="#9A6234"/><path d="M57 133 H343" stroke="#C98A52" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M68 134 V139 M81 134 V139 M94 134 V139 M107 134 V139 M120 134 V139 M133 134 V139 M146 134 V139 M159 134 V139 M172 134 V139 M185 134 V139 M198 134 V139 M211 134 V139 M224 134 V139 M237 134 V139 M250 134 V139 M263 134 V139 M276 134 V139 M289 134 V139 M302 134 V139 M315 134 V139 M328 134 V139" stroke="#6E4422" stroke-width="1"/><g transform="translate(0 -7)" font-family="IBM Plex Mono, monospace" font-size="7.5" font-weight="600" text-anchor="middle" fill="#fff"><rect x="101" y="46" width="64" height="14" rx="7" fill="#0A0A0A"/><text x="133" y="55.5">refinamento</text><rect x="226" y="46" width="82" height="14" rx="7" fill="#0A0A0A"/><text x="267" y="55.5">desenvolvimento</text></g>
       <g><path d="M-49 92 V132 M-9 92 V132" stroke="#8A7650" stroke-width="3" stroke-linecap="round"/><rect x="-58" y="72" width="58" height="43" rx="5" fill="#F2F2F2"/><text x="-29" y="83.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700" fill="#0A0A0A">Backlog</text><rect x="-54" y="88" width="11" height="9" rx="1.5" fill="#FF1F8E"/><rect x="-41" y="88" width="11" height="9" rx="1.5" fill="#A78BFA"/><rect x="-28" y="88" width="11" height="9" rx="1.5" fill="#1FD65F"/><rect x="-15" y="88" width="11" height="9" rx="1.5" fill="#FFD66B"/><rect x="-54" y="101" width="11" height="9" rx="1.5" fill="#1FD65F"/><rect x="-41" y="101" width="11" height="9" rx="1.5" fill="#FF1F8E"/><rect x="-28" y="101" width="11" height="9" rx="1.5" fill="#A78BFA"/></g>
-      <g><path d="M464 132 V112" stroke="#8A7650" stroke-width="4" stroke-linecap="round"/><circle cx="464" cy="100" r="15" fill="#1FA653"/><circle cx="456" cy="107" r="9" fill="#1FD65F"/>
-        <path d="M410 98 H448 V132 H410Z" fill="#F2F2F2"/><path d="M404 99 L429 76 L454 99Z" fill="#FF1F8E" stroke="#FF1F8E" stroke-width="3" stroke-linejoin="round"/><rect x="432" y="112" width="11" height="20" rx="2" fill="#4B3F73"/><rect x="415" y="112" width="12" height="11" rx="2" fill="#FFD66B"/><text x="429" y="107.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="8" font-weight="700" fill="#0A0A0A">Cliente</text></g>
+      <g><path d="M464 132 V112" stroke="#8A7650" stroke-width="4" stroke-linecap="round"/><circle cx="464" cy="100" r="15" fill="#3DB35A"/><circle cx="456" cy="107" r="9" fill="#1FD65F"/>
+        <path d="M410 98 H448 V132 H410Z" fill="#F2F2F2"/><path d="M404 99 L429 76 L454 99Z" fill="#FF1F8E" stroke="#FF1F8E" stroke-width="3" stroke-linejoin="round"/><rect x="432" y="112" width="11" height="20" rx="2" fill="#7A4A25"/><rect x="415" y="112" width="12" height="11" rx="2" fill="#FFD66B"/><text x="429" y="107.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="8" font-weight="700" fill="#0A0A0A">Cliente</text></g>
       <g id="pt-cliente"></g>
       <g id="pt-time"></g>
     </svg>
@@ -801,15 +806,11 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       <div class="numeros-head reveal"><h3>Três ideias que <span>levo comigo</span></h3><p>O que aprendi na prática e repito em toda conversa sobre qualidade.</p></div>
       <div class="carrossel reveal" id="pilares" aria-roledescription="carrossel" aria-label="No que eu acredito">
         <div class="pilares" tabindex="0">
-          <div class="pilar"><span class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div class="p-txt"><span class="n">01 · conversa</span><h3>Qualidade começa na conversa</h3><p>A melhor hora de achar um problema é antes de ele virar código: quando alguém pergunta "e se…?" ainda no refinamento.</p></div></div>
-          <div class="pilar"><span class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><div class="p-txt"><span class="n">02 · curiosidade</span><h3>Automatizar para poder explorar</h3><p>Automação cuida do repetitivo para sobrar tempo para o que nenhum roteiro prevê: explorar, desconfiar e olhar com os olhos de quem usa.</p></div></div>
-          <div class="pilar"><span class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-9"/></svg></span><div class="p-txt"><span class="n">03 · aprendizado</span><h3>Número serve para aprender</h3><p>Métrica boa é a que ajuda o time a entender a causa e melhorar junto, nunca a que procura culpado.</p></div></div>
+          <div class="pilar"><span class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span class="p-nome" aria-hidden="true">conversa</span><div class="p-txt"><span class="n">01 · conversa</span><h3>Qualidade começa na conversa</h3><p>A melhor hora de achar um problema é antes de ele virar código: quando alguém pergunta "e se…?" ainda no refinamento.</p></div></div>
+          <div class="pilar"><span class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span class="p-nome" aria-hidden="true">curiosidade</span><div class="p-txt"><span class="n">02 · curiosidade</span><h3>Automatizar para poder explorar</h3><p>Automação cuida do repetitivo para sobrar tempo para o que nenhum roteiro prevê: explorar, desconfiar e olhar com os olhos de quem usa.</p></div></div>
+          <div class="pilar"><span class="p-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-9"/></svg></span><span class="p-nome" aria-hidden="true">aprendizado</span><div class="p-txt"><span class="n">03 · aprendizado</span><h3>Número serve para aprender</h3><p>Métrica boa é a que ajuda o time a entender a causa e melhorar junto, nunca a que procura culpado.</p></div></div>
         </div>
-        <div class="car-nav">
-          <button class="car-btn" data-dir="-1" aria-label="Anterior">←</button>
-          <span class="car-num so-leitor" aria-live="polite">1 / 3</span>
-          <button class="car-btn" data-dir="1" aria-label="Próximo">→</button>
-        </div>
+        <span class="car-num so-leitor" aria-live="polite">1 / 3</span>
       </div>
       </div>
     </div>
@@ -1229,7 +1230,7 @@ document.querySelectorAll('dialog').forEach(d => {
     cam = cam === null ? alvo : cam + (alvo - cam) * .08;
     palco.setAttribute('viewBox', `${(cam - 127).toFixed(2)} 12 254 194`);
     longe.setAttribute('transform', `translate(${((cam - 200) * .45).toFixed(2)} 0)`);
-    barco.setAttribute('transform', `translate(${200 + Math.sin(t / 5200) * 34} ${168 + Math.sin(t / 700)}) rotate(${Math.sin(t / 900) * 4})`);
+    barco.setAttribute('transform', `translate(${200 + Math.sin(t / 5200) * 30} ${174 + Math.sin(t / 700)}) rotate(${Math.sin(t / 900) * 4})`);
   }
   // Confete saindo do cliente
   const svg = time.ownerSVGElement, CORES = ['#FF1F8E', '#1FD65F', '#A78BFA', '#EDEDED'];
@@ -1273,10 +1274,10 @@ document.querySelectorAll('dialog').forEach(d => {
 (function () {
   const car = document.getElementById('pilares'); if (!car) return;
   const trilho = car.querySelector('.pilares'), itens = [...trilho.children];
-  const [ant, prox] = car.querySelectorAll('.car-btn'), num = car.querySelector('.car-num');
+  const num = car.querySelector('.car-num');
   let atual = 0;
   itens.forEach((it, i) => {
-    it.setAttribute('aria-roledescription', 'slide'); it.setAttribute('aria-label', (i + 1) + ' de ' + itens.length);
+    it.dataset.nome = it.querySelector('h3').textContent;
     it.addEventListener('click', () => ir(i));
   });
   function ir(i) {
@@ -1288,12 +1289,15 @@ document.querySelectorAll('dialog').forEach(d => {
       it.classList.toggle('centro', pos === 0);
       it.classList.toggle('vizinho', Math.abs(pos) === 1);
       it.classList.toggle('longe', Math.abs(pos) > 1);
-      it.setAttribute('aria-hidden', pos !== 0);
+      // os do lado são botões; o do meio é texto
+      if (pos === 0) { ['role', 'tabindex', 'aria-label'].forEach(x => it.removeAttribute(x)); }
+      else { it.setAttribute('role', 'button'); it.tabIndex = 0; it.setAttribute('aria-label', 'Ver: ' + it.dataset.nome); }
+      it.querySelector('.p-txt').setAttribute('aria-hidden', pos !== 0);
     });
     num.textContent = (atual + 1) + ' / ' + itens.length;
   }
-  ant.addEventListener('click', () => ir(atual - 1)); prox.addEventListener('click', () => ir(atual + 1));
   trilho.addEventListener('keydown', e => {
+    const it = e.target.closest('.pilar'); if (it && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); ir(itens.indexOf(it)); trilho.focus({ preventScroll: true }); return; }
     if (e.key === 'ArrowLeft') { e.preventDefault(); ir(atual - 1); }
     if (e.key === 'ArrowRight') { e.preventDefault(); ir(atual + 1); }
   });
