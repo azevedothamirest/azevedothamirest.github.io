@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="versao" content="202612231800">
+<meta name="versao" content="202612231830">
 <script>
 // Ao atualizar, sempre começa do topo (o celular tentava voltar para onde estava ou para o #seção do endereço)
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -38,9 +38,9 @@ addEventListener('load', () => scrollTo(0, 0));
 <meta property="og:image" content="https://azevedothamirest.github.io/assets/palestras/tdc-2024.jpg">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/icone-ta.svg" type="image/svg+xml">
-<link rel="icon" href="assets/icone-ta-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="assets/icone-ta-180.png">
+<link rel="icon" href="assets/icone-ta.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="assets/icone-ta-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icone-ta-180.png?v=2">
 <link rel="preload" href="assets/fontes/SpaceGrotesk-500_700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Design system do qa.thami: cores, letras e temas. O resto da página só usa estas variáveis. */
@@ -52,6 +52,7 @@ addEventListener('load', () => scrollTo(0, 0));
 @font-face { font-family: 'Mrs Saint Delafield'; src: url(assets/fontes/MrsSaintDelafield-400.woff2) format('woff2'); font-display: swap; }
 :root {
   --verde: #1FD65F; --lilas: #A78BFA; --rosa: #FF1F8E; --preto: #0A0A0A;
+  --mistura: linear-gradient(120deg, var(--verde) 5%, var(--lilas) 52%, var(--rosa) 95%); /* as três cores juntas: só na marca e no botão de contato */
   --radius: 20px;
   --titulo: 'Space Grotesk', system-ui, sans-serif;
   --font: 'IBM Plex Sans', system-ui, sans-serif;
@@ -85,12 +86,12 @@ img { max-width: 100%; display: block; }
 .nav.scrolled { border-color: var(--line); }
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
 .brand { display: flex; align-items: center; gap: 10px; font: 700 16px var(--titulo); letter-spacing: -.3px; }
-.brand-mark { width: 34px; height: 34px; border-radius: 10px; background: var(--cor); color: var(--preto); display: grid; place-items: center; font: 700 14px var(--titulo); letter-spacing: -.5px; }
+.brand-mark { width: 34px; height: 34px; border-radius: 10px; background: var(--mistura); color: var(--preto); display: grid; place-items: center; font: 700 14px var(--titulo); letter-spacing: -.5px; }
 .menu { display: flex; gap: 6px; align-items: center; }
 .menu a { font-size: 15px; color: var(--text-2); padding: 7px 14px; border-radius: 999px; transition: color .15s, background .15s; }
 .menu a:hover, .menu a.active { color: var(--text); background: var(--card-2); }
-.menu a.cta { color: var(--preto); background: var(--cor); font-weight: 600; }
-.menu a.cta:hover, .menu a.cta.active { color: var(--preto); background: var(--cor); }
+.menu .cta { font: 600 15px var(--font); color: var(--preto); background: var(--mistura); border: 0; border-radius: 999px; min-height: 40px; padding: 7px 20px; cursor: pointer; transition: transform .15s; }
+.menu .cta:hover { transform: translateY(-2px); }
 
 .menu-btn { display: none; background: none; border: 1px solid var(--line-2); color: var(--text); border-radius: 12px; width: 44px; height: 44px; font-size: 18px; cursor: pointer; }
 
@@ -191,9 +192,24 @@ section.block { padding: 96px 0; }
 .cli .k { color: var(--text); font-weight: 600; }
 .cli .c { color: var(--text-3); }
 
-/* detalhes (modal) */
-dialog { margin: auto; max-width: 720px; width: calc(100% - 32px); background: var(--card); color: var(--text); border: 1px solid var(--line-2); border-radius: var(--radius); padding: 0; }
-dialog::backdrop { background: rgba(0,0,0,.7); backdrop-filter: blur(4px); }
+/* Pop-up de contato */
+dialog { margin: auto; max-width: 460px; width: calc(100% - 32px); border: 0; border-radius: 32px; padding: 32px; color: var(--text); background: radial-gradient(340px at 0 0, color-mix(in srgb, var(--verde) 30%, transparent), transparent), radial-gradient(380px at 100% 50%, color-mix(in srgb, var(--lilas) 28%, transparent), transparent), radial-gradient(340px at 20% 100%, color-mix(in srgb, var(--rosa) 24%, transparent), transparent), var(--bg-2); }
+dialog::backdrop { background: rgba(0,0,0,.72); backdrop-filter: blur(6px); }
+dialog[open] { animation: abrir .2s ease; }
+.popup h2 { font: 700 34px/1.2 var(--titulo); letter-spacing: -.03em; margin: 0 48px 12px 0; }
+.popup p { color: var(--text-2); font-size: 16px; margin-bottom: 20px; }
+.pop-fechar { position: absolute; top: 24px; right: 24px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--card-2); color: var(--text); font-size: 16px; cursor: pointer; }
+.pop-links { display: grid; gap: 10px; }
+.pop-link { --cor: #EDEDED; display: flex; align-items: center; gap: 14px; min-width: 0; padding: 12px 20px; border-radius: 22px; background: var(--cor); color: var(--preto); transition: transform .15s; }
+.pop-link:hover { transform: translateY(-2px); }
+.pop-link[data-cor="verde"] { --cor: var(--verde); } .pop-link[data-cor="lilas"] { --cor: var(--lilas); } .pop-link[data-cor="rosa"] { --cor: var(--rosa); }
+.pop-link svg { width: 24px; height: 24px; flex: none; }
+.pop-link span { flex: 1; min-width: 0; }
+.pop-link b { display: block; font: 700 17px/1.3 var(--titulo); }
+.pop-link small { display: block; font-size: 14px; overflow-wrap: anywhere; line-height: 1.35; }
+.pop-link i { font-style: normal; font-size: 18px; }
+@media (max-width: 480px) { dialog { padding: 28px 20px 20px; } .popup h2 { font-size: 27px; } .pop-link { padding: 12px 16px; gap: 12px; } .pop-fechar { top: 20px; right: 16px; } }
+@media (prefers-reduced-motion: reduce) { dialog[open] { animation: none; } }
 
 /* ── Perfil ────────────────────────────── */
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
@@ -581,7 +597,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       <a href="#perfil">Sobre</a>
       <a href="#ensino">Ensino</a>
       <a href="#projetos">Projetos</a>
-      <a href="#contato" class="cta">Contato</a>
+      <button type="button" class="cta" data-open="popup-contato" aria-haspopup="dialog">Contato</button>
     </div>
   </div>
 </nav>
@@ -900,6 +916,18 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   </section>
 </main>
 
+<dialog id="popup-contato" class="popup" data-theme="escuro" data-cor="verde" aria-labelledby="popup-titulo">
+  <button type="button" class="pop-fechar" data-close aria-label="Fechar">✕</button>
+  <h2 id="popup-titulo">Bora <span class="hl">conversar?</span></h2>
+  <p>Palestra, evento, parceria de conteúdo ou um papo sobre QA. Escolha o&nbsp;canal&nbsp;💬</p>
+  <div class="pop-links">
+    <a class="pop-link" data-cor="verde" href="mailto:azevedothamirest@gmail.com"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><b>E-mail</b><small>azevedothamirest@gmail.com</small></span><i aria-hidden="true">↗</i></a>
+    <a class="pop-link" data-cor="lilas" href="https://www.linkedin.com/in/qathamiresazevedo" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg><span><b>LinkedIn</b><small>in/qathamiresazevedo</small></span><i aria-hidden="true">↗</i></a>
+    <a class="pop-link" data-cor="rosa" href="https://www.instagram.com/qa.thami/" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span><b>Instagram</b><small>@qa.thami</small></span><i aria-hidden="true">↗</i></a>
+    <a class="pop-link" data-cor="neutro" href="https://github.com/azevedothamirest" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg><span><b>GitHub</b><small>azevedothamirest</small></span><i aria-hidden="true">↗</i></a>
+  </div>
+</dialog>
+
 <footer data-theme="escuro">
   <div class="wrap"><span>© 2026</span><span>Thamires Azevedo · @qa.thami</span></div>
 </footer>
@@ -961,7 +989,7 @@ addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10),
 // Menu no celular
 const menu = document.getElementById('menu');
 document.getElementById('menu-btn').addEventListener('click', () => menu.classList.toggle('open'));
-menu.addEventListener('click', e => { if (e.target.tagName === 'A') menu.classList.remove('open'); });
+menu.addEventListener('click', e => { if (e.target.closest('a, button')) menu.classList.remove('open'); });
 
 // Link ativo conforme a seção visível
 const links = [...menu.querySelectorAll('a')];
