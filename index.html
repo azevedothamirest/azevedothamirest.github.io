@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="versao" content="202612232150">
+<meta name="versao" content="202612232225">
 <script>
 // Ao atualizar, sempre começa do topo (o celular tentava voltar para onde estava ou para o #seção do endereço)
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -299,14 +299,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 .ponte { display: grid; gap: 16px; }
 .pt-cena { background: var(--card); border-radius: 28px; overflow: hidden; }
 .pt-cena svg { display: block; width: 100%; height: auto; }
-.pt-legenda { display: grid; gap: 8px; padding: 20px 28px; font: 400 14px/1.5 var(--mono); color: var(--text); }
-@media (min-width: 901px) { .pt-legenda { grid-template-columns: 1fr 1fr; gap: 8px 32px; } }
 .midia-video .reel { margin-bottom: 16px; }
-.pt-legenda .passo { opacity: .55; transition: opacity .3s; }
-.pt-legenda .passo.on { opacity: 1; }
-.pt-legenda .passo.on b { color: var(--cor-texto); }
-.pt-quem { display: flex; gap: 20px; flex-wrap: wrap; padding: 0 28px 24px; font-size: 14px; color: var(--text-2); }
-.pt-quem i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
 
 .pilares { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; border-radius: var(--radius); }
 .pilares::-webkit-scrollbar { display: none; }
@@ -571,8 +564,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   .lado-texto { display: block; }
   .lado .pt-cena { height: 100%; display: flex; flex-direction: column; }
   .lado .pt-cena svg { flex: 1; min-height: 0; }
-  .lado .pt-legenda { grid-template-columns: 1fr; gap: 12px; padding: 28px 32px 24px; font-size: 15.5px; }
-  .lado .pt-quem { padding: 0 32px 28px; font-size: 15px; }
   .lado .sec-head { display: block; }
   .lado .sec-head h2 { font-size: 44px; }
   .lado .sec-head p { max-width: none; margin-top: 20px; }
@@ -677,7 +668,29 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 @keyframes convite { 0%, 60%, 100% { transform: translate(-50%, -50%); } 80% { transform: translate(-50%, -50%) scale(1.07); } }
 @media (max-width: 600px) { #pilares .pilar:not(.centro) { height: 76px; } #pilares .p-nome { display: none; } }
 @media (prefers-reduced-motion: reduce) { #pilares .pilar:not(.centro) { animation: none; } }
-.pt-legenda .passo.on:nth-child(3) b { color: var(--lilas); }
+/* Legenda da historinha: uma etapa por vez, no ritmo da cena */
+.pt-legenda { padding: 26px 32px 0; }
+.pt-legenda [data-tom="verde"] { --tom: var(--verde); --sobre: var(--preto); } .pt-legenda [data-tom="rosa"] { --tom: var(--rosa); --sobre: var(--preto); }
+.pt-legenda [data-tom="roxo"] { --tom: #6D3BEB; --sobre: #fff; } .pt-legenda [data-tom="amarelo"] { --tom: #FFD23F; --sobre: var(--preto); }
+.pt-trilha { display: flex; justify-content: space-between; margin-bottom: 22px; }
+.pt-trilha i { position: relative; flex: 1; font: 700 15px/1 var(--titulo); font-style: normal; color: var(--text-3); height: 34px; }
+.pt-trilha i:last-child { flex: none; width: 34px; }
+.pt-trilha i { display: grid; grid-template-columns: 34px 1fr; align-items: center; text-align: center; isolation: isolate; }
+.pt-trilha i::before { content: ''; position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; background: #333; z-index: -1; transition: background .3s, transform .3s; }
+.pt-trilha i:not(:last-child)::after { content: ''; grid-column: 2; height: 3px; margin: 0 8px; border-radius: 3px; background: #333; transition: background .3s; }
+.pt-trilha .foi { color: var(--sobre); } .pt-trilha .foi::before { background: var(--tom); }
+.pt-trilha .foi:not(.on)::after { background: var(--tom) !important; }
+.pt-trilha .on::before { transform: scale(1.18); box-shadow: 0 0 0 4px color-mix(in srgb, var(--tom) 30%, transparent); }
+.pt-textos { display: grid; }
+.passo { grid-area: 1 / 1; opacity: 0; transform: translateY(8px); transition: opacity .2s, transform .35s; }
+.passo.on { opacity: 1; transform: none; transition-delay: .12s; }
+.passo small { display: inline-block; background: var(--tom); color: var(--sobre); border-radius: 999px; padding: 4px 12px; font: 600 12.5px/1.4 var(--font); margin-bottom: 10px; }
+.passo b { display: block; font: 700 clamp(21px, 2vw, 27px)/1.2 var(--titulo); letter-spacing: -.02em; color: var(--text); }
+.passo p { margin-top: 8px; font-size: 17px; line-height: 1.5; color: var(--text-2); max-width: 46ch; }
+.pt-quem { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 20px 32px 0; padding: 16px 0 24px; border-top: 1px solid var(--line); font-size: 15px; font-weight: 500; color: var(--text); }
+.pt-quem i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; }
+@media (max-width: 600px) { .pt-legenda { padding: 22px 20px 0; } .pt-quem { margin: 18px 20px 0; } }
+@media (prefers-reduced-motion: reduce) { .passo { transition: none; } }
 </style>
 </head>
 <body>
@@ -780,17 +793,21 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       <g stroke="#7F8A94" stroke-width="1.2"><path d="M84 123 V132"/><path d="M102 109 V132"/><path d="M118 89 V132"/><path d="M152 82 V132"/><path d="M170 91 V132"/><path d="M200 95 V132"/><path d="M230 91 V132"/><path d="M248 82 V132"/><path d="M282 89 V132"/><path d="M298 109 V132"/><path d="M316 123 V132"/></g>
       <rect x="54" y="132" width="292" height="7" rx="2" fill="#9A6234"/><path d="M57 133 H343" stroke="#C98A52" stroke-width="1.5" stroke-linecap="round"/>
       <path d="M68 134 V139 M81 134 V139 M94 134 V139 M107 134 V139 M120 134 V139 M133 134 V139 M146 134 V139 M159 134 V139 M172 134 V139 M185 134 V139 M198 134 V139 M211 134 V139 M224 134 V139 M237 134 V139 M250 134 V139 M263 134 V139 M276 134 V139 M289 134 V139 M302 134 V139 M315 134 V139 M328 134 V139" stroke="#6E4422" stroke-width="1"/><g font-family="Space Grotesk, sans-serif" font-size="9.5" font-weight="700"><rect x="128" y="62" width="10" height="70" rx="3" fill="#FF1F8E" stroke="#fff" stroke-width="1.2"/><path d="M133 50 V63" stroke="#fff" stroke-width="3"/><rect x="90.0" y="34" width="86" height="19" rx="9.5" fill="#FF1F8E" stroke="#fff" stroke-width="2"/><circle cx="100.0" cy="43.5" r="6.5" fill="#fff"/><text x="100.0" y="46.8" fill="#0A0A0A" text-anchor="middle">2</text><text x="110.0" y="46.7" fill="#0A0A0A">Refinamento</text><rect x="262" y="62" width="10" height="70" rx="3" fill="#6D3BEB" stroke="#fff" stroke-width="1.2"/><path d="M267 50 V63" stroke="#fff" stroke-width="3"/><rect x="212.0" y="34" width="110" height="19" rx="9.5" fill="#6D3BEB" stroke="#fff" stroke-width="2"/><circle cx="222.0" cy="43.5" r="6.5" fill="#fff"/><text x="222.0" y="46.8" fill="#0A0A0A" text-anchor="middle">3</text><text x="232.0" y="46.7" fill="#fff">Desenvolvimento</text></g>
-      <g><path d="M-49 92 V132 M-9 92 V132" stroke="#8A7650" stroke-width="3" stroke-linecap="round"/><rect x="-58" y="72" width="58" height="43" rx="5" fill="#F2F2F2"/><text x="-29" y="83.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700" fill="#0A0A0A">Backlog</text><rect x="-54" y="88" width="11" height="9" rx="1.5" fill="#FF1F8E"/><rect x="-41" y="88" width="11" height="9" rx="1.5" fill="#A78BFA"/><rect x="-28" y="88" width="11" height="9" rx="1.5" fill="#1FD65F"/><rect x="-15" y="88" width="11" height="9" rx="1.5" fill="#FFD66B"/><rect x="-54" y="101" width="11" height="9" rx="1.5" fill="#1FD65F"/><rect x="-41" y="101" width="11" height="9" rx="1.5" fill="#FF1F8E"/><rect x="-28" y="101" width="11" height="9" rx="1.5" fill="#A78BFA"/></g>
-      <g><rect x="512" y="74" width="40" height="58" rx="2" fill="#8FA3B5"/><rect x="518" y="81" width="7" height="5" rx="1" fill="#CFEBFA"/><rect x="518" y="90" width="7" height="5" rx="1" fill="#CFEBFA"/><rect x="518" y="99" width="7" height="5" rx="1" fill="#CFEBFA"/><rect x="518" y="108" width="7" height="5" rx="1" fill="#CFEBFA"/><rect x="518" y="117" width="7" height="5" rx="1" fill="#CFEBFA"/><rect x="529" y="81" width="7" height="5" rx="1" fill="#CFEBFA"/><rect x="529" y="90" width="7" height="5" rx="1" fill="#CFEBFA"/><rect x="529" y="99" width="7" height="5" rx="1" fill="#FFE08A"/><rect x="529" y="108" width="7" height="5" rx="1" fill="#CFEBFA"/><rect x="529" y="117" width="7" height="5" rx="1" fill="#CFEBFA"/><rect x="540" y="81" width="7" height="5" rx="1" fill="#CFEBFA"/><rect x="540" y="90" width="7" height="5" rx="1" fill="#CFEBFA"/><rect x="540" y="99" width="7" height="5" rx="1" fill="#CFEBFA"/><rect x="540" y="108" width="7" height="5" rx="1" fill="#CFEBFA"/><rect x="540" y="117" width="7" height="5" rx="1" fill="#CFEBFA"/><path d="M488 34 V20" stroke="#5B6670" stroke-width="1.6" stroke-linecap="round"/><circle cx="488" cy="19" r="2" fill="#FF1F8E"/><rect x="462" y="34" width="52" height="10" rx="2" fill="#1B3A5C"/><rect x="456" y="42" width="64" height="90" rx="3" fill="#24507D"/><path d="M456 45 a3 3 0 0 1 3 -3 H480 L456 100Z" fill="#fff" opacity=".12"/><rect x="462" y="62" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="462" y="72" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="462" y="82" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="462" y="92" width="8" height="7" rx="1" fill="#FFE08A"/><rect x="462" y="102" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="473" y="62" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="473" y="72" width="8" height="7" rx="1" fill="#FFE08A"/><rect x="473" y="82" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="473" y="92" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="473" y="102" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="484" y="62" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="484" y="72" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="484" y="82" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="484" y="92" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="484" y="102" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="495" y="62" width="8" height="7" rx="1" fill="#FFE08A"/><rect x="495" y="72" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="495" y="82" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="495" y="92" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="495" y="102" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="506" y="62" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="506" y="72" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="506" y="82" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="506" y="92" width="8" height="7" rx="1" fill="#FFE08A"/><rect x="506" y="102" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="460" y="46" width="56" height="13" rx="3" fill="#fff"/><text x="488" y="55.8" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="#0A0A0A">CLIENTE</text><rect x="474" y="112" width="28" height="20" rx="2" fill="#CFEBFA" stroke="#1B3A5C" stroke-width="2"/><path d="M488 112 V132" stroke="#1B3A5C" stroke-width="1.6"/><path d="M469 112 H507 L503 106 H473Z" fill="#FF1F8E"/><g fill="#2F9E4B"><circle cx="463" cy="127" r="6"/><circle cx="513" cy="127" r="6"/></g></g>
+      <g><path d="M-49 92 V132 M-9 92 V132" stroke="#8A7650" stroke-width="3" stroke-linecap="round"/><rect x="-58" y="72" width="58" height="43" rx="5" fill="#F2F2F2"/><path d="M-29 62 V74" stroke="#fff" stroke-width="3"/><g font-family="Space Grotesk, sans-serif" font-size="9.5" font-weight="700"><rect x="-63" y="46" width="68" height="19" rx="9.5" fill="#1FD65F" stroke="#fff" stroke-width="2"/><circle cx="-53" cy="55.5" r="6.5" fill="#fff"/><text x="-53" y="58.8" fill="#0A0A0A" text-anchor="middle">1</text><text x="-43" y="58.7" fill="#0A0A0A">Backlog</text></g><rect x="-54" y="80" width="11" height="11" rx="1.5" fill="#FF1F8E"/><rect x="-41" y="80" width="11" height="11" rx="1.5" fill="#A78BFA"/><rect x="-28" y="80" width="11" height="11" rx="1.5" fill="#1FD65F"/><rect x="-15" y="80" width="11" height="11" rx="1.5" fill="#FFD66B"/><rect x="-54" y="96" width="11" height="11" rx="1.5" fill="#1FD65F"/><rect x="-41" y="96" width="11" height="11" rx="1.5" fill="#FF1F8E"/><rect x="-28" y="96" width="11" height="11" rx="1.5" fill="#A78BFA"/></g>
+      <g><rect x="512" y="74" width="40" height="58" rx="2" fill="#8FA3B5"/><rect x="518" y="81" width="7" height="5" rx="1" fill="#CFEBFA"/><rect x="518" y="90" width="7" height="5" rx="1" fill="#CFEBFA"/><rect x="518" y="99" width="7" height="5" rx="1" fill="#CFEBFA"/><rect x="518" y="108" width="7" height="5" rx="1" fill="#CFEBFA"/><rect x="518" y="117" width="7" height="5" rx="1" fill="#CFEBFA"/><rect x="529" y="81" width="7" height="5" rx="1" fill="#CFEBFA"/><rect x="529" y="90" width="7" height="5" rx="1" fill="#CFEBFA"/><rect x="529" y="99" width="7" height="5" rx="1" fill="#FFE08A"/><rect x="529" y="108" width="7" height="5" rx="1" fill="#CFEBFA"/><rect x="529" y="117" width="7" height="5" rx="1" fill="#CFEBFA"/><rect x="540" y="81" width="7" height="5" rx="1" fill="#CFEBFA"/><rect x="540" y="90" width="7" height="5" rx="1" fill="#CFEBFA"/><rect x="540" y="99" width="7" height="5" rx="1" fill="#CFEBFA"/><rect x="540" y="108" width="7" height="5" rx="1" fill="#CFEBFA"/><rect x="540" y="117" width="7" height="5" rx="1" fill="#CFEBFA"/><path d="M488 34 V20" stroke="#5B6670" stroke-width="1.6" stroke-linecap="round"/><circle cx="488" cy="19" r="2" fill="#FF1F8E"/><rect x="462" y="34" width="52" height="10" rx="2" fill="#1B3A5C"/><rect x="456" y="42" width="64" height="90" rx="3" fill="#24507D"/><path d="M456 45 a3 3 0 0 1 3 -3 H480 L456 100Z" fill="#fff" opacity=".12"/><rect x="462" y="62" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="462" y="72" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="462" y="82" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="462" y="92" width="8" height="7" rx="1" fill="#FFE08A"/><rect x="462" y="102" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="473" y="62" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="473" y="72" width="8" height="7" rx="1" fill="#FFE08A"/><rect x="473" y="82" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="473" y="92" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="473" y="102" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="484" y="62" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="484" y="72" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="484" y="82" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="484" y="92" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="484" y="102" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="495" y="62" width="8" height="7" rx="1" fill="#FFE08A"/><rect x="495" y="72" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="495" y="82" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="495" y="92" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="495" y="102" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="506" y="62" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="506" y="72" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="506" y="82" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="506" y="92" width="8" height="7" rx="1" fill="#FFE08A"/><rect x="506" y="102" width="8" height="7" rx="1" fill="#CFEBFA"/><rect x="460" y="46" width="56" height="13" rx="3" fill="#fff"/><text x="488" y="55.8" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="#0A0A0A">CLIENTE</text><circle cx="459" cy="45" r="7" fill="#FFD23F" stroke="#fff" stroke-width="1.6"/><text x="459" y="48.3" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="9.5" font-weight="700" fill="#0A0A0A">4</text><rect x="474" y="112" width="28" height="20" rx="2" fill="#CFEBFA" stroke="#1B3A5C" stroke-width="2"/><path d="M488 112 V132" stroke="#1B3A5C" stroke-width="1.6"/><path d="M469 112 H507 L503 106 H473Z" fill="#FF1F8E"/><g fill="#2F9E4B"><circle cx="463" cy="127" r="6"/><circle cx="513" cy="127" r="6"/></g></g>
       <g id="pt-cliente"></g>
       <g id="pt-time"></g>
+      <g id="pt-carro" opacity="0"><ellipse cy="0" rx="58" ry="2.4" fill="#000" opacity=".28"/><g id="pt-fumaca" fill="#fff"><circle cx="66" cy="-8" r="4"/><circle cx="75" cy="-11" r="5.5"/><circle cx="87" cy="-14" r="7"/></g><path d="M-52 -22 L-47 -37" stroke="#CFEBFA" stroke-width="3.4" stroke-linecap="round"/><path d="M-60 -9 Q-62 -20 -50 -22 L-42 -25 H50 Q59 -25 59 -15 V-8 Q59 -5 56 -5 H-56 Q-60 -5 -60 -9Z" fill="#FFD23F"/><path d="M-60 -9 H59 V-8 Q59 -5 56 -5 H-56 Q-60 -5 -60 -9Z" fill="#E0A800"/><path d="M-42 -25 H50" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M-17 -23 V-10 M17 -23 V-10" stroke="#E0A800" stroke-width="1.2"/><circle cx="-56" cy="-16" r="3" fill="#fff" stroke="#E0A800"/><rect x="55" y="-19" width="4" height="6" rx="1.5" fill="#D9482B"/><text x="0" y="-13" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="7" font-weight="700" fill="#0A0A0A">qa.thami</text><g transform="translate(-36 -8)"><circle r="8.5" fill="#1D1D24"/><g class="roda"><circle r="4.6" fill="#E6E9EC"/><path d="M-4.6 0 H4.6 M0 -4.6 V4.6" stroke="#7F8A94" stroke-width="1.4"/></g></g><g transform="translate(36 -8)"><circle r="8.5" fill="#1D1D24"/><g class="roda"><circle r="4.6" fill="#E6E9EC"/><path d="M-4.6 0 H4.6 M0 -4.6 V4.6" stroke="#7F8A94" stroke-width="1.4"/></g></g></g>
     </svg>
           <div class="pt-legenda">
-      <span class="passo"><b>1</b> Produto, QA e Dev saem juntos do backlog</span>
-      <span class="passo"><b>2</b> no refinamento, a QA já pergunta "e se…?"</span>
-      <span class="passo"><b>3</b> Dev constrói e a QA testa junto, não no fim</span>
-      <span class="passo"><b>4</b> quem usa recebe algo que funciona 🎉</span>
-      <span class="passo"><b>5</b> e o time volta junto para a próxima demanda</span>
+      <div class="pt-trilha" aria-hidden="true"><i data-tom="verde">1</i><i data-tom="rosa">2</i><i data-tom="roxo">3</i><i data-tom="amarelo">4</i><i data-tom="verde">5</i></div>
+      <div class="pt-textos">
+        <div class="passo" data-tom="verde"><small>Backlog</small><b>Todo mundo começa junto</b><p>Produto, QA e Dev olham para a mesma demanda antes da primeira linha de código.</p></div>
+        <div class="passo" data-tom="rosa"><small>Refinamento</small><b>A pergunta que evita o bug</b><p>“E se der erro?” A QA pergunta cedo, quando mudar de ideia ainda custa pouco.</p></div>
+        <div class="passo" data-tom="roxo"><small>Desenvolvimento</small><b>Construir e testar lado a lado</b><p>Dev constrói e a QA testa junto. Ninguém espera o fim para descobrir o problema.</p></div>
+        <div class="passo" data-tom="amarelo"><small>Cliente</small><b>Quem usa também comemora&nbsp;🎉</b><p>A entrega chega funcionando, porque a qualidade veio junto o caminho inteiro.</p></div>
+        <div class="passo" data-tom="verde"><small>De volta</small><b>Próxima parada: backlog&nbsp;🚗</b><p>O time volta com o que aprendeu e já puxa a próxima conversa.</p></div>
+      </div>
     </div>
     <div class="pt-quem"><span><i style="background:#FF1F8E"></i>Produto</span><span><i style="background:#1FD65F"></i>QA (eu)</span><span><i style="background:#A78BFA"></i>Dev</span></div>
   </div>
@@ -1193,7 +1210,10 @@ document.querySelectorAll('dialog').forEach(d => {
   const clientes = CLIENTES.map((v, n) => ({ ...criar(v), x: 382 + n * 27, fase: n * 1.7 })), cli = clientes[1];
   [0, 2, 1].forEach(n => document.getElementById('pt-cliente').appendChild(clientes[n].g));
   const palco = document.getElementById('pt-svg'), longe = document.getElementById('pt-longe'), barco = document.getElementById('pt-barco');
+  const carro = document.getElementById('pt-carro'), rodas = carro.querySelectorAll('.roda'), fumaca = document.getElementById('pt-fumaca');
+  let sentados = false;
   const passos = [...document.querySelectorAll('#ponte .passo')];
+  const marcos = [...document.querySelectorAll('#ponte .pt-trilha i')];
 
   function falar(i, t) {
     const p = i === 'cli' ? cli : pessoas[i], txt = p.bal.querySelector('text'), r = p.bal.querySelector('rect');
@@ -1201,11 +1221,11 @@ document.querySelectorAll('dialog').forEach(d => {
     if (t) { const w = t.length * 4.9 + 14; r.setAttribute('x', -w / 2); r.setAttribute('width', w); }
   }
   function cartaoEstado(c) { cartao.setAttribute('opacity', c ? 1 : 0); if (c) { cText.textContent = c[0]; cRect.setAttribute('fill', c[1]); } }
-  function marcar(n) { passos.forEach((p, k) => p.classList.toggle('on', k <= n)); }
+  function marcar(n) { passos.forEach((p, k) => p.classList.toggle('on', k === n)); marcos.forEach((m, k) => { m.classList.toggle('foi', k <= n); m.classList.toggle('on', k === n); }); }
 
   // roteiro: x do centro do grupo, duração, falas [Produto, QA, Dev], cartão, passo
   const roteiro = [
-    { x: 52, d: 700, f: ['', '', ''], c: ['?', '#FF1F8E'], p: 0 },
+    { x: 52, d: 3000, f: ['', '', ''], c: ['?', '#FF1F8E'], p: 0 },
     { x: 133, d: 2200, f: ['', '', ''], c: ['?', '#FF1F8E'], p: 1 },
     { x: 133, d: 1500, f: ['a regra é X', '', ''], c: ['?', '#FF1F8E'], p: 1 },
     { x: 133, d: 1700, f: ['', 'e se der erro?', ''], c: ['?', '#FF1F8E'], p: 1 },
@@ -1217,12 +1237,22 @@ document.querySelectorAll('dialog').forEach(d => {
     { x: 322, d: 1600, f: ['', '', ''], c: ['✔', '#1FD65F'], p: 3 },
     { x: 322, d: 2600, f: ['', 'êêê!', ''], c: ['✔', '#1FD65F'], p: 3, cli: '✔ recebido!', festa: true },
     { x: 322, d: 1800, f: ['', '', ''], c: null, p: 3, cli: 'nos vemos na próxima!' },
-    { x: 52, d: 3200, f: ['', '', ''], c: null, p: 4 },
-    { x: 52, d: 1400, f: ['', 'próxima demanda?', ''], c: null, p: 4 },
+    // a volta: o carrinho chega, todo mundo entra, e no backlog ele vai embora
+    { x: 322, d: 1500, f: ['', '', 'olha a carona!'], c: null, p: 3, car: [560, 322] },
+    { x: 322, d: 700, f: ['', 'partiu!', ''], c: null, p: 4, car: [322, 322], dentro: true },
+    { x: 52, d: 2400, f: ['', '', ''], c: null, p: 4, car: [322, 52], dentro: true },
+    { x: 52, d: 1700, f: ['', 'próxima demanda?', ''], c: null, p: 4, car: [52, -230] },
     { x: 52, d: 900, f: ['bora!', '', ''], c: ['?', '#FF1F8E'], p: 4 },
   ];
   function mexer(p, x, t, andando, festa, volta) {
     const s = andando ? Math.sin(t / 110 + p.fase) : 0, pulo = festa ? Math.abs(Math.sin(t / 150 + p.fase * 3)) * 9 : 0;
+    if (sentados && pessoas.includes(p)) {
+      p.g.setAttribute('transform', `translate(${x} ${126 + (andando ? Math.sin(t / 60 + p.fase) * .8 : 0)}) scale(-1 1)`);
+      p.bal.setAttribute('transform', 'scale(-1 1)'); p.chao.setAttribute('cy', 6);
+      [p.p1, p.p2, p.b1].forEach(e => e.setAttribute('transform', ''));
+      p.b2.setAttribute('transform', `rotate(${andando ? -150 + Math.sin(t / 110 + p.fase) * 18 : -40} 7 -25)`);
+      return;
+    }
     const resp = andando || festa ? 0 : Math.sin(t / 500 + p.fase) * .5; // respiração, quando parados
     p.g.setAttribute('transform', `translate(${x} ${132 - Math.abs(s) * 1.6 - pulo + resp})${volta ? ' scale(-1 1)' : ''}`);
     p.bal.setAttribute('transform', volta ? 'scale(-1 1)' : '');
@@ -1273,6 +1303,14 @@ document.querySelectorAll('dialog').forEach(d => {
       aplicado = i;
     }
     const k = Math.min(1, (t - ini) / r.d), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    sentados = !!r.dentro; carro.setAttribute('opacity', r.car ? 1 : 0);
+    if (r.car) {
+      const cx = r.car[0] + (r.car[1] - r.car[0]) * e, anda = r.car[0] !== r.car[1];
+      carro.setAttribute('transform', `translate(${cx.toFixed(2)} ${132 + (anda ? Math.sin(t / 60) * .5 : 0)})`);
+      rodas.forEach(o => o.setAttribute('transform', `rotate(${(cx * 6.7).toFixed(1)})`));
+      fumaca.setAttribute('opacity', anda ? .55 + Math.sin(t / 80) * .3 : 0);
+      fumaca.setAttribute('transform', `translate(${Math.sin(t / 90) * 2} 0)`);
+    }
     posicionar(de + (r.x - de) * e, t, r.x !== de, r.festa, r.x < de);
     if (k >= 1) { de = r.x; i = (i + 1) % roteiro.length; ini = t; if (i === 0) de = roteiro[0].x; }
     requestAnimationFrame(quadro);
